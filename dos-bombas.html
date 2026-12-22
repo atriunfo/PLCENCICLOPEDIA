@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121820"><title>PLCpedia | Dos bombas</title>
+<style>
+:root{color-scheme:dark;--bg:#121820;--card:#1b2832;--line:#526371;--fg:#f8fbfd;--sub:#c5d4dd;--a:#ff9d43;--teal:#8ef5e3;font:100%/1.55 system-ui}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}.wrap{max-width:1120px;margin:auto;padding:0 clamp(14px,4vw,45px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}small,.muted{color:var(--sub)}a{color:var(--teal);text-underline-offset:4px}button{min-height:44px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:8px 13px;font:inherit}button.primary{background:var(--a);color:#121820;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.hero{border-top:4px solid var(--a);border-radius:16px;padding:clamp(20px,4vw,44px);background:linear-gradient(120deg,#23343f,#174746);margin-bottom:22px}.eyebrow{color:var(--teal);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.84rem}h1{margin:.2rem 0;font-size:clamp(2rem,6vw,4rem);line-height:1.05;letter-spacing:-.04em}.hero p{max-width:64ch}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,26px);margin:0 0 16px;break-inside:avoid}h2{margin:0 0 10px}h3{margin:.2rem 0 .4rem}.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.phases article{border:1px solid var(--line);border-left:4px solid var(--a);padding:14px;border-radius:8px}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}code{color:var(--teal);overflow-wrap:anywhere}li{margin-bottom:6px}.test{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.test label{display:block;font-weight:700}textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;width:100%;min-height:78px;padding:8px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--a)}.marks label{display:flex;align-items:center;gap:8px;min-height:38px}.hide{display:none}footer{padding:10px 0 30px}.projector{font-size:125%}.projector .wrap{max-width:1320px}.print-text{display:none}@media(max-width:620px){.test{grid-template-columns:1fr;gap:7px}th,td{padding:5px;font-size:.88rem}}@media print{*{color:#111!important;background:#fff!important;box-shadow:none!important}header,.actions,footer,.marks input,textarea{display:none!important}.marks label span::before{content:"□ ";font-weight:800}.marks input:checked+span::before{content:"☑ "}.wrap{max-width:none;padding:0}.hero,.panel{padding:8px;margin-bottom:12px;break-inside:auto}.phases article,.test,tr{break-inside:avoid}.print-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #bbb;min-height:32px}.projector{font-size:100%}h1{font-size:25pt}}
+</style></head>
+<body><div class="wrap">
+<header><a id="back" href="index.html">‹ PLCpedia</a><div class="actions"><button id="project" type="button" aria-pressed="false">Proyector</button><button id="lang" type="button" lang="en">English</button></div></header>
+<main><p><a href="simulador-dos-bombas.html">Simulador interactivo / Interactive simulator</a></p><p><a href="alternancia-dos-bombas-alumno.pdf">Proyecto de dos bombas: PDF del alumno / Student PDF (ES/EN)</a></p>
+<div id="app"><section class="hero"><div class="eyebrow">Proyecto integrador · versión alumno</div><h1>Alternancia de dos bombas</h1><p>Construye y prueba un control de vaciado en LAD. Después encapsúlalo en un FB con DB de instancia e integra una HMI simulada.</p><p lang="en">Build and test a tank-draining controller in LAD, then move it into an FB with an instance DB and integrate a simulated HMI.</p></section></div></main><footer id="foot"></footer>
+</div>
+<script>
+const data={
+es:{
+label:"Proyecto integrador · versión alumno",title:"Alternancia de dos bombas",intro:"Construye un control de vaciado que distribuya los arranques entre dos bombas. Primero verifica la secuencia en LAD, luego encapsúlala en un FB con DB de instancia y, por último, intégrala a una HMI.",tools:"TIA Portal V17 · S7-1200 clásico CPU 1214C · S7-PLCSIM V17 · HMI en WinCC (si está disponible) · 90 min sugeridos",scope:"Solo simulación. No conectes motores ni cargues este ejercicio en un equipo real. El HTML no ejecuta el programa del PLC ni muestra la solución.",
+problem:"El reto",spec:[
+"El depósito se llena por un aporte externo; el PLC solo controla el vaciado. Los sensores L_LOW y L_HIGH valen 1 si están cubiertos. Secuencia física al subir: (0,0) → (1,0) → (1,1); al bajar, en sentido inverso. El orden del par es (L_LOW, L_HIGH).",
+"Marcha habilita y Paro_OK debe ser 1 para permitir la operación. Con nivel alto, la bomba asignada al ciclo vacía el depósito hasta descubrir L_LOW. No se permite que las dos órdenes de bomba estén activas a la vez.",
+"En una simulación nueva o tras un reinicio de CPU, el sistema queda deshabilitado y el próximo ciclo se asigna a B1. Tras cada vaciado completo se alterna B1 ↔ B2. No alternes por paro, alarma ni ciclo incompleto. Retardo mínimo: 2 s desde el cese de la última orden antes de permitir otro arranque. El primer arranque de una sesión nueva no tiene retardo previo.",
+"Paro_OK=0, la falla de cualquier bomba o el par imposible (0,1) deben quitar las dos órdenes aun si el ciclo está activo. Paro deshabilita, pero no memoriza alarma por sí solo. Una falla o nivel incoherente memoriza alarma; exige corregir la causa y un flanco de Rearme. Después de paro o rearme se requiere un nuevo flanco de Marcha; mantener Marcha pulsado no cuenta. No hay transferencia automática por falla.",
+"Si Marcha se pulsa con nivel intermedio tras un ciclo abortado, no se reinicia el vaciado hasta que vuelva a cubrirse L_HIGH. Al reanudar, se usa la bomba que seguía asignada. Si Paro o falla coincide con el nivel bajo, prevalece la interrupción y no se registra ciclo completo."
+],
+signals:"Mapa de señales",headers:["Variable","Tipo","Asignación sugerida / uso"],io:[
+["Marcha","Bool","%I0.0 · pulso; 1 = pulsado"],["Paro_OK","Bool","%I0.1 · 1 = permiso; 0 = paro"],["L_LOW / L_HIGH","Bool","%I0.2 / %I0.3 · 1 = sensor cubierto"],["Falla_B1 / Falla_B2","Bool","%I0.4 / %I0.5 · 1 = falla simulada"],["Rearme","Bool","%I0.6 · pulso; 1 = pulsado"],["Cmd_B1 / Cmd_B2","Bool","%Q0.0 / %Q0.1 · órdenes simuladas; no son realimentaciones"],["Habilitado / Alarma","Bool","Salida lógica del controlador · solo lectura para HMI"],["Proxima_Bomba","USInt","Estado publicado para HMI · 1 = B1; 2 = B2"],["T_Inhabilita","Time","Parámetro de configuración · T#2s"]
+],
+stages:"Ruta de implementación",phase:[
+["01 · LAD y PLCSIM","Crea el proyecto, asigna etiquetas y construye el control en LAD desde OB1. Compila, carga en la CPU simulada, pasa a RUN y prepara una tabla SIM con las entradas. Documenta tus decisiones de estado y prueba los casos A–D."],
+["02 · FB y DB de instancia","Mueve la lógica a tu FB en LAD. Define la interfaz de entradas, salidas y parámetro de tiempo. Mantén dentro de la instancia la memoria necesaria y llama al FB desde OB1 con su DB. Retira la lógica anterior para evitar escrituras dobles. Repite A–F y compara con la versión inicial."],
+["03 · HMI de operación","Diseña una pantalla con depósito, sensores, ambas órdenes, próxima bomba, habilitación y alarma. Muestra «Orden activa», no «Motor girando». La HMI no debe escribir salidas. Usa la tabla SIM para los mandos y fallas; si la simulación de HMI está disponible, valida los indicadores con el PLC simulado. Si no, entrega la pantalla diseñada y valida sus etiquetas en PLCSIM, indicando que no se ejecutó el Runtime."]
+],
+tests:"Bitácora de pruebas",hint:"Registra qué esperabas, qué observaste y el nombre o número de la captura. No se guardan datos al cerrar o recargar: imprime o guarda como PDF antes de salir.",test:[
+["A · Dos ciclos completos","Inicia en (0,0) y habilita con Marcha. Recorre (1,0), (1,1), (1,0) y (0,0). Tras el intervalo mínimo, repite el llenado y el vaciado. Anota el orden de las bombas."],
+["B · Tiempo muerto","Completa un ciclo y vuelve a (1,1) antes de los 2 s, pasando por (1,0). Registra órdenes antes de cumplir el intervalo y cuando se cumpla. Usa el tiempo observado en la simulación."],
+["C · Paro durante vaciado","Con una bomba ordenada y en (1,0), cambia Paro_OK a 0. Mantén Marcha pulsada mientras recuperas Paro_OK. Suelta Marcha y da un pulso nuevo. Luego vuelve a subir a (1,1). Registra reactivación y asignación."],
+["D · Falla y rearme","Con una orden activa, prueba Falla_B1. Pulsa Rearme con la falla presente. Libera Rearme, quita la falla y pulsa Rearme otra vez. Registra cuándo desaparece la alarma y qué pasa sin un nuevo pulso de Marcha. Repite con Falla_B2."],
+["E · Sensores incoherentes","Introduce (0,1). Luego vuelve a un par válido sin rearmar. Registra las dos órdenes, la alarma y el resultado de rearmar. Comprueba también que Paro junto con nivel bajo no cuente como ciclo completo."],
+["F · Reinicio y HMI","Reinicia la simulación con ambas entradas de mando sin pulsar y permisos válidos. Anota la asignación inicial y el estado habilitado. Contrasta los indicadores de HMI con las etiquetas observadas, o documenta qué quedó sin validar."]
+],
+ev:"Evidencia / observaciones",export:"Imprimir / Guardar PDF",project:"Proyector",evidence:"Lista de cotejo de entrega · 100 puntos",check:[
+"15 pts · Configuración y mapa de señales: tabla SIM y captura de compilación.",
+"25 pts · LAD: alternancia, exclusión de órdenes y tiempo muerto verificados.",
+"20 pts · FB/DB: interfaz, llamada desde OB1 y comportamiento conservado.",
+"25 pts · Pruebas y diagnóstico: bitácora A–F con capturas, paro, rearme y reinicio.",
+"15 pts · HMI: señales enlazadas, órdenes etiquetadas correctamente y alcance de validación declarado."
+],close:"Entrega el proyecto TIA (.ap17 o archivo .zap17, según indique el docente), la bitácora PDF y las capturas. Indica expresamente si la HMI se probó en Runtime o solo se revisaron el diseño y las etiquetas.",source:"Referencia oficial: Ayuda de S7-PLCSIM V17 (Siemens)",footer:"PLCpedia · Conocimiento que automatiza · Controladores Lógicos Programables"
+},
+en:{
+label:"Capstone project · student edition",title:"Two-pump alternation",intro:"Build a tank-draining controller that shares starts between two pumps. Verify the sequence in LAD, encapsulate it in an FB and instance DB, then integrate an HMI.",tools:"TIA Portal V17 · Classic S7-1200 CPU 1214C · S7-PLCSIM V17 · WinCC HMI (if available) · suggested time: 90 min",scope:"Simulation only. Do not connect motors or download this exercise to real equipment. This HTML does not run your PLC program or provide the solution.",
+problem:"The challenge",spec:[
+"The tank fills from an external source; the PLC controls draining only. L_LOW and L_HIGH are 1 when submerged. Rising levels: (0,0) → (1,0) → (1,1); falling levels follow the reverse order. Pairs are shown as (L_LOW, L_HIGH).",
+"Marcha (Start) enables the controller, and Paro_OK (Stop permission) must be 1 to run. At the high level, the assigned pump drains the tank until L_LOW is uncovered. The two pump commands must never be on simultaneously.",
+"On a new simulation or after a CPU restart, the controller is disabled and B1 is next. Alternate B1 ↔ B2 after each completed drain only. Do not alternate on a stop, alarm or incomplete cycle. Wait at least 2 s from the end of the last command before another start. A new session has no initial wait.",
+"Paro_OK=0, either pump fault, or the impossible pair (0,1) must clear both commands even during a cycle. A stop disables operation but does not itself latch an alarm. A fault or invalid level latches an alarm: fix the cause and apply a new rising edge on Rearme (Reset). A new Start edge is required after stop or reset; holding Start is not enough. No automatic transfer on a fault.",
+"If Start is pressed at mid-level after an aborted cycle, draining waits until L_HIGH is covered again. The same assigned pump resumes. If a stop or fault coincides with low level, the interruption takes precedence and the cycle does not count."
+],
+signals:"Signal map",headers:["Tag","Type","Suggested address / use"],io:[
+["Marcha","Bool","%I0.0 · momentary Start, pressed = 1"],["Paro_OK","Bool","%I0.1 · 1 = run permitted; 0 = stop"],["L_LOW / L_HIGH","Bool","%I0.2 / %I0.3 · submerged = 1"],["Falla_B1 / Falla_B2","Bool","%I0.4 / %I0.5 · simulated fault = 1"],["Rearme","Bool","%I0.6 · momentary Reset, pressed = 1"],["Cmd_B1 / Cmd_B2","Bool","%Q0.0 / %Q0.1 · simulated commands, not feedback"],["Habilitado / Alarma","Bool","Controller outputs · read only in the HMI"],["Proxima_Bomba","USInt","Status for HMI · 1 = B1; 2 = B2"],["T_Inhabilita","Time","Configuration parameter · T#2s"]
+],
+stages:"Implementation route",phase:[
+["01 · LAD and PLCSIM","Create the project and tags; build the controller in LAD in OB1. Compile, download to the simulated CPU, switch to RUN, and create a SIM table with the inputs. Document your state choices and run tests A–D."],
+["02 · FB and instance DB","Move the LAD logic into your FB. Define the I/O and time parameter. Keep necessary memory in the instance and call the FB from OB1 with its DB. Remove the previous logic to avoid duplicate writes. Repeat A–F and compare implementations."],
+["03 · Operator HMI","Design a screen with the tank, level switches, both commands, next pump, enable state, and alarm. Label indications 'Command active', not 'Motor running'. Do not write outputs from the HMI. Use the SIM table for commands and faults; verify HMI indicators against the simulated PLC if Runtime is available. Otherwise, submit the screen design and check its tags in PLCSIM; state that Runtime was not tested."]
+],
+tests:"Test log",hint:"Record expected and observed behavior and the name or number of the screenshot. Nothing is saved when you close or reload: print or save to PDF first.",test:[
+["A · Two completed cycles","Start at (0,0) and enable the controller. Step through (1,0), (1,1), (1,0) and (0,0). After the minimum time, repeat. Record the pump order."],
+["B · Minimum off-time","Complete a cycle and return to (1,1) before 2 s elapse, passing through (1,0). Record both commands before and after the delay. Use the time observed in simulation."],
+["C · Stop during draining","With a pump commanded and level at (1,0), set Paro_OK to 0. Hold Start down while restoring Paro_OK. Release Start and press it again. Then return the tank to (1,1). Record restart and assignment."],
+["D · Fault and reset","With a command active, inject Falla_B1. Press Reset before fixing the fault. Release Reset, clear the fault, and press Reset again. Record when the alarm clears and what happens without a new Start pulse. Repeat with Falla_B2."],
+["E · Invalid sensor combination","Set (0,1). Return to a valid pair without resetting. Record both commands, the alarm, and the effect of Reset. Also check that a stop coinciding with low level does not count as a completed cycle."],
+["F · Restart and HMI","Restart the simulation with neither momentary command held and with valid permissions. Record initial assignment and enable state. Compare HMI indications to the monitored tags, or document what could not be verified."]
+],
+ev:"Evidence / observations",export:"Print / Save as PDF",project:"Projector",evidence:"Submission checklist · 100 points",check:[
+"15 pts · Configuration and signal map: SIM table and compilation screenshot.",
+"25 pts · LAD: verified alternation, no overlapping commands, minimum off-time.",
+"20 pts · FB/DB: interface, OB1 call and behavior preserved.",
+"25 pts · Testing and diagnostics: A–F log with screenshots, stop, reset and restart.",
+"15 pts · HMI: mapped tags, accurately labeled pump commands and documented test scope."
+],close:"Submit the TIA project (.ap17 or .zap17 archive, as instructed), PDF test log and screenshots. State whether you ran the HMI Runtime or only reviewed the design and tags.",source:"Official reference: Siemens S7-PLCSIM V17 online help",footer:"PLCpedia · Knowledge that automates · Programmable Logic Controllers"
+}};
+let lang="es", notes=Array(6).fill(""), checks=Array(5).fill(false);
+const btn=id=>document.getElementById(id), lis=a=>a.map(x=>'<li>'+x+'</li>').join("");
+function render(){
+const d=data[lang];
+document.documentElement.lang=lang;document.title="PLCpedia | "+d.title;
+btn("lang").textContent=lang==="es"?"English":"Español";btn("lang").lang=lang==="es"?"en":"es";
+btn("project").textContent=d.project;btn("foot").textContent=d.footer;
+btn("app").innerHTML='<section class="hero"><div class="eyebrow">'+d.label+'</div><h1>'+d.title+'</h1><p>'+d.intro+'</p><p><strong>'+d.tools+'</strong></p><small>'+d.scope+'</small></section>'+
+'<section class="panel"><h2>'+d.problem+'</h2><ul>'+lis(d.spec)+'</ul></section>'+
+'<section class="panel"><h2>'+d.signals+'</h2><div class="table"><table><thead><tr>'+d.headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+d.io.map(r=>'<tr><th scope="row"><code>'+r[0]+'</code></th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div></section>'+
+'<section class="panel"><h2>'+d.stages+'</h2><div class="phases">'+d.phase.map(([a,b])=>'<article><h3>'+a+'</h3><p>'+b+'</p></article>').join('')+'</div></section>'+
+'<section class="panel"><h2>'+d.tests+'</h2><p class="muted">'+d.hint+'</p>'+d.test.map(([a,b],i)=>'<article class="test"><div><h3>'+a+'</h3><p>'+b+'</p></div><div><label for="n'+i+'">'+d.ev+' · '+a[0]+'</label><textarea id="n'+i+'"></textarea><div class="print-text" id="p'+i+'"></div></div></article>').join('')+'</section>'+
+'<section class="panel"><h2>'+d.evidence+'</h2><div class="marks">'+d.check.map((x,i)=>'<label><input type="checkbox" id="c'+i+'"><span>'+x+'</span></label>').join('')+'</div><p>'+d.close+'</p><div class="actions"><button type="button" id="print" class="primary">'+d.export+'</button></div></section>'+
+'<p><a href="'+(lang==="es"?"https://support.industry.siemens.com/cs/attachments/109797780/S7-PLCSIMesES_es-ES.pdf":"https://support.industry.siemens.com/cs/attachments/109797780/S7-PLCSIMenUS_en-US.pdf")+'">'+d.source+'</a></p>';
+notes.forEach((x,i)=>{btn('n'+i).value=x;btn('p'+i).textContent=x;btn('n'+i).oninput=e=>{notes[i]=e.target.value;btn('p'+i).textContent=notes[i]}});
+checks.forEach((x,i)=>{btn('c'+i).checked=x;btn('c'+i).onchange=e=>checks[i]=e.target.checked});
+btn("print").onclick=()=>window.print();
+}
+btn("lang").onclick=()=>{lang=lang==="es"?"en":"es";render()};
+btn("project").onclick=e=>e.currentTarget.setAttribute("aria-pressed",String(document.body.classList.toggle("projector")));
+render();
+</script><noscript>La bitácora interactiva requiere JavaScript. Para leer el ejercicio y ver la bitácora imprimible, abre el PDF del alumno en el enlace de arriba. The interactive log requires JavaScript; the student PDF above includes the exercise and printable log.</noscript></body></html>
