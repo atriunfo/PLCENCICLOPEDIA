@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111923"><title>PLCpedia 1.6.1 · SCL Teaching Studio</title>
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#172230;--muted:#596c7d;--line:#d9e1e8;--dark:#121820;--nav:#1d2a37;--orange:#ff7900;--teal:#007e79;--red:#bb3547;--green:#138457;--code:#15222e;--code2:#1e2d3a;--mono:"Cascadia Code","Consolas","SFMono-Regular",monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:7px;font-weight:650;white-space:nowrap}button:hover{background:#edf3f5}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--orange);border-color:var(--orange);color:#17202a}.primary:hover{background:#ed7000}.teal{background:#d9f3f0;color:#086965;border-color:#b8e3de}.danger{color:var(--red)}a{color:#006e69;text-decoration:none;font-weight:650}a:hover{text-decoration:underline}.top{background:var(--dark);color:#fff;display:flex;align-items:center;gap:18px;padding:13px 24px;min-height:76px;position:sticky;top:0;z-index:10;box-shadow:0 3px 10px #1113}.brand{background:white;border-radius:7px;display:flex;align-items:center;padding:3px 8px;width:170px;flex:none}.brand svg{width:100%;height:auto}.studio-name{font-size:18px;font-weight:780;letter-spacing:-.3px}.studio-name small{display:block;color:#9cb4c2;font-size:11px;font-weight:600;letter-spacing:1px}.nav{display:flex;gap:5px;margin-left:auto;align-items:center}.nav button{background:transparent;border-color:transparent;color:#b7c8d4}.nav button:hover,.nav button.active{color:#fff;background:#344451}.nav button.active{box-shadow:inset 0 -2px var(--orange)}.lang{background:#233644;color:white;border-color:#425662}.shell{max-width:1800px;margin:auto;padding:20px 24px 35px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.heading h1{margin:0;font-size:24px;letter-spacing:-.55px}.heading p{margin:4px 0 0;color:var(--muted)}.status{display:flex;gap:10px;align-items:center;white-space:nowrap}.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;background:#edf2f6;padding:5px 10px;color:var(--muted);font-size:12px;font-weight:700}.chip.green{background:#daf4e8;color:#0c6946}.chip.red{background:#ffebed;color:#a32b3c}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}.workspace{display:grid;grid-template-columns:228px minmax(420px,1fr) minmax(300px,355px);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 2px 6px #1a314507}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:8px}.panel-head h2,.panel-head h3{margin:0;font-size:14px;letter-spacing:-.1px}.panel-body{padding:14px}.side .panel-head{background:#f9fbfc}.lesson-list{display:flex;flex-direction:column;gap:2px;padding:7px}.lesson-btn{padding:10px 8px;background:white;border:0;border-radius:7px;text-align:left;white-space:normal;width:100%;display:flex;gap:8px;align-items:center;line-height:1.25;font-size:13px;font-weight:650}.lesson-btn strong{font:12px var(--mono);color:#7d8b98;min-width:23px}.lesson-btn.active{background:#fff1df;color:#9e4c00;box-shadow:inset 3px 0 var(--orange)}.lesson-btn .tick{margin-left:auto;color:var(--green)}.side-foot{border-top:1px solid var(--line);padding:12px;color:var(--muted);font-size:12px}.lesson-description{padding:12px 15px;border-bottom:1px solid var(--line);background:#f6fafb;color:#425568}.lesson-description b{color:var(--ink)}.lesson-description p{margin:3px 0}.project-label{display:flex;flex-direction:column;gap:3px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal);font-weight:800}.editor-toolbar{padding:9px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}.editor-toolbar button{font-size:12px;padding:7px 10px}.spacer{flex:1}.editor-wrap{position:relative;height:330px;background:var(--code);display:flex;overflow:hidden}.gutter{font:14px/23px var(--mono);padding:13px 10px 13px 0;flex:0 0 46px;color:#7891a3;text-align:right;background:#101b25;border-right:1px solid #283d4d;overflow:hidden;white-space:pre;user-select:none}.editor-content{position:relative;flex:1;overflow:hidden}.highlight,.editor-input{position:absolute;inset:0;margin:0;border:0;padding:13px 14px 13px 14px;font:14px/23px var(--mono);letter-spacing:0;white-space:pre;tab-size:4;overflow:auto;box-sizing:border-box;resize:none;width:100%;height:100%}.highlight{pointer-events:none;color:#e1ebf2;scrollbar-width:none}.highlight::-webkit-scrollbar{display:none}.editor-input{background:transparent;color:transparent;caret-color:white;outline:none;-webkit-text-fill-color:transparent}.suggestions{position:absolute;z-index:3;right:8px;top:8px;max-width:240px;background:#263d4c;color:white;border:1px solid #517181;border-radius:7px;box-shadow:0 8px 20px #0005;padding:5px;display:flex;flex-direction:column;max-height:185px;overflow:auto}.suggestions:empty{display:none}.suggestions button{font:12px var(--mono);color:#d4f5ef;text-align:left;background:transparent;border:0;border-radius:4px;padding:5px 8px}.suggestions button:hover{background:#375969}.editor-input::selection{background:#7187a355;color:transparent}.kw{color:#ffb168;font-weight:700}.var{color:#8fe3e0}.literal{color:#b9e49a}.comment{color:#91a7b7;font-style:italic}.fn{color:#d3b5fc}.code-row{display:inline-block;min-width:100%;min-height:23px}.code-row.current{background:#254755;box-shadow:inset 3px 0 #20d7bf}.code-row.error{background:#6d2938}.editor-footer{background:#192735;color:#abc0d0;display:flex;justify-content:space-between;padding:8px 12px;font:12px var(--mono);gap:8px}.diag{padding:10px 13px;font-size:13px;border-top:1px solid var(--line);background:#f5f9fb;color:#485e6f;min-height:41px;white-space:pre-wrap;overflow-wrap:anywhere}.diag.ok{background:#e6f6ed;color:#166544}.diag.err{background:#fff0f1;color:#a4273c}.trace-panel{margin-top:15px}.trace-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}.statbox{background:#f3f7fa;border-radius:8px;padding:10px}.statbox span{color:var(--muted);font-size:11px;display:block}.statbox strong{font-size:22px;font-variant-numeric:tabular-nums}.trace-list{max-height:162px;overflow:auto;border-top:1px solid var(--line);padding:0 12px 8px}.trace-item{display:grid;grid-template-columns:55px 1fr;gap:8px;border-bottom:1px solid #eaf0f4;padding:7px 4px;font:12px var(--mono)}.trace-item.current{background:#e0f5f1;color:#086965}.trace-item span{color:var(--muted)}.right{display:flex;flex-direction:column;gap:15px}.table-wrap{overflow:auto;max-height:370px}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#597082;background:#f6f8fa;font-weight:750;position:sticky;top:0;z-index:1}td,th{padding:9px 10px;border-bottom:1px solid #e4ebef;vertical-align:middle}td code{font:12px var(--mono)}td .type{display:block;color:#718391;font-size:10px}td .val{font:12px var(--mono);font-weight:750;color:#153b4a}.scope{font-size:10px;letter-spacing:.1px;border-radius:4px;padding:3px 5px;background:#e8eef4;color:#506579}.scope.Input{background:#e0f0fd;color:#236291}.scope.Output{background:#dbf5e6;color:#166644}.scope.Static{background:#fff1dc;color:#8a590a}.varinput{width:77px;border:1px solid #b9c8d2;border-radius:5px;padding:5px 6px;font:12px var(--mono);color:var(--ink)}.arrayinput{width:60px}.toggle{border:1px solid #c9d4dd;background:#e8edf2;color:#6c7d8a;border-radius:20px;min-width:54px;padding:4px 8px;font:11px var(--mono);font-weight:750}.toggle.on{background:#d4f3e2;border-color:#93dfb3;color:#147448}.plant{background:#14212b;color:#edf5fa;padding:14px;min-height:205px}.plant-header{display:flex;align-items:center;justify-content:space-between;color:#acc0ce;font-size:11px}.plant-header strong{color:#f5fbff;font-size:12px}.machine{min-height:123px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 0}.equipment{width:108px;position:relative;display:flex;justify-content:center;flex-direction:column;align-items:center}.equipment label{font-size:10px;text-align:center;color:#b5c7d2;margin-top:9px}.fan{width:78px;height:78px;border:2px solid #778a98;border-radius:50%;background:#253744;display:flex;align-items:center;justify-content:center;position:relative}.rotor{width:62px;height:62px;position:absolute}.rotor i{position:absolute;display:block;width:15px;height:26px;border-radius:45% 65%;background:#879ba7;left:23px;top:3px;transform-origin:8px 28px}.rotor i:nth-child(2){transform:rotate(90deg)}.rotor i:nth-child(3){transform:rotate(180deg)}.rotor i:nth-child(4){transform:rotate(270deg)}.rotor:after{content:"";width:14px;height:14px;border-radius:50%;background:#43596a;position:absolute;top:24px;left:24px}.fan.on{border-color:#16d4a5;box-shadow:0 0 18px #18d6a330}.fan.on i{background:#18d6a3}.fan.on .rotor{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.transformer{background:linear-gradient(90deg,#677e8e,#a4b9c2,#617987);width:80px;height:86px;border-radius:7px;display:flex;justify-content:center;align-items:center;gap:5px;position:relative;box-shadow:0 8px 0 #364c59}.transformer:before{content:"";position:absolute;height:11px;width:48px;top:-11px;left:16px;background:repeating-linear-gradient(90deg,transparent 0 5px,#a9b6bc 5px 14px,transparent 14px 18px)}.transformer i{display:block;background:#425b69;height:65px;width:6px;border-radius:2px}.motor-body{width:105px;height:71px;border-radius:18px 6px 6px 18px;background:repeating-linear-gradient(90deg,#4f7a88 0 7px,#749dae 7px 11px);position:relative;box-shadow:0 7px 0 #364c59}.motor-body:before{content:"";position:absolute;width:26px;height:20px;top:-12px;left:37px;background:#708d9b;border-radius:4px}.motor-body:after{content:"";position:absolute;right:-19px;top:25px;width:20px;height:19px;background:linear-gradient(#c2ccd0,#718693);border-radius:0 4px 4px 0}.motor-body.on{box-shadow:0 7px 0 #364c59,0 0 20px #00b8b055}.motor-body.on:after{animation:shaft .3s linear infinite}@keyframes shaft{50%{background:linear-gradient(#768897,#dfeced)}}.drive{width:65px;height:95px;background:#8794a2;border:4px solid #3e4e5b;border-radius:6px;color:#13232e;text-align:center;padding:7px;font-weight:800;font-size:10px}.drive div{background:#bfebc7;color:#113d2c;padding:5px 2px;margin:5px 0}.drive small{display:block;color:#293e4a}.wire{height:2px;background:#768f9f;flex:0 1 25px;position:relative}.wire.on{background:#16d4a5;box-shadow:0 0 5px #16d4a5}.tank{height:100px;width:83px;border:3px solid #b1c1ca;border-radius:7px 7px 18px 18px;position:relative;overflow:hidden;background:#273a47}.water{position:absolute;bottom:0;width:100%;background:linear-gradient(#47c7e3,#146d9d);transition:height .3s}.pumps{display:flex;flex-direction:column;gap:9px}.pump{height:32px;width:70px;display:flex;align-items:center;justify-content:center;border:1px solid #7892a2;background:#314a5c;border-radius:6px;font:12px var(--mono)}.pump.on{background:#105944;border-color:#17d9a0;color:#9af8d6}.plant-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{background:#223542;padding:8px 10px;border-radius:6px;min-width:0}.metric span{display:block;color:#a7bac7;font-size:11px}.metric b{font:18px var(--mono);font-weight:750;display:block;overflow:hidden;text-overflow:ellipsis}.metric b.ok{color:#5be1ae}.metric b.bad{color:#ff8798}.plant-btn{background:#324755;color:#e9f4f8;border-color:#4b6778;width:100%;margin-top:10px}.plant-btn:hover{background:#405866}.analog-bar{height:13px;width:100%;border-radius:4px;background:#354957;overflow:hidden;margin:10px 0}.analog-bar i{display:block;height:100%;background:linear-gradient(90deg,#00b8b0,#70e1c2);transition:width .3s}.data-bars{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:108px;padding:6px;width:100%}.data-bars span{background:#00b8b0;border-radius:4px 4px 0 0;width:35px;min-height:3px;position:relative}.data-bars small{position:absolute;top:-16px;left:0;right:0;text-align:center;color:#dbeef4;font:10px var(--mono)}.page{display:none}.page.active{display:block}.catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.course-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:10px}.course-card h3{margin:0;font-size:17px}.course-card p{color:var(--muted);margin:0;font-size:13px;flex:1}.course-card .num{font:12px var(--mono);color:#9d4b00;font-weight:800}.course-card .buttons{display:flex;gap:7px;flex-wrap:wrap}.note{padding:13px 16px;background:#fff7e9;border:1px solid #f3d9b7;color:#6f4a1e;border-radius:8px;margin:0 0 16px}.note p{margin:0}.exercise-bar{display:none;background:#fff8e9;border-bottom:1px solid #f2d5aa;padding:12px 15px}.exercise-bar.show{display:block}.test-results{border-top:1px solid var(--line);padding:12px 15px}.test-results:empty{display:none}.testrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eaf0f5;gap:8px}.testrow .pass{color:var(--green);font-weight:750}.testrow .fail{color:var(--red);font-weight:750}.modal{border:1px solid var(--line);padding:0;border-radius:12px;max-width:min(790px,95vw);width:790px;max-height:90vh;box-shadow:0 20px 80px #0005}.modal::backdrop{background:#13212c88}.modal .panel-body{max-height:72vh;overflow:auto}.decl-row{display:grid;grid-template-columns:1.2fr 1.5fr 1fr 1.1fr auto;gap:7px;align-items:center;margin-bottom:7px}.decl-row input,.decl-row select,.lad-row select,.lad-row input{min-width:0;width:100%;border:1px solid #c3cfd9;background:#fff;border-radius:6px;padding:8px}.decl-row button{padding:7px}.modal-foot{border-top:1px solid var(--line);padding:12px;display:flex;justify-content:flex-end;gap:8px}.hint{font-size:12px;color:var(--muted)}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.help-grid h3{margin:0 0 6px}.help-grid p{margin:0 0 9px;color:var(--muted)}pre.ref{background:var(--code);color:#e2edf4;border-radius:7px;white-space:pre-wrap;font:13px/1.6 var(--mono);padding:13px;overflow:auto}.lad-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.lad-row{display:grid;grid-template-columns:1fr 130px 110px;gap:8px;margin-bottom:8px}.lad-drawing{background:#14212b;border-radius:8px;padding:25px 16px;color:#e0edf5;font:14px var(--mono);min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{margin-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.hidden{display:none!important}.linkbar{display:flex;gap:10px;flex-wrap:wrap}.linkbar a{font-size:12px}
+@media(max-width:1180px){.workspace{grid-template-columns:180px minmax(380px,1fr) minmax(270px,310px)}.shell{padding:16px}.top{padding:10px 15px;gap:12px}.brand{width:135px}.studio-name{font-size:15px}}
+@media(max-width:970px){.workspace{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:2;display:grid;grid-template-columns:1fr 1fr;align-items:start}.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:1px}.nav button{padding:7px}.studio-name small{display:none}.top{flex-wrap:wrap}.heading{align-items:flex-start}}
+@media(max-width:700px){.top{position:static;padding:9px 12px;gap:8px}.brand{width:117px}.studio-name{font-size:14px}.nav{order:3;width:100%;overflow-x:auto;margin:0;justify-content:space-between}.nav button{font-size:12px;padding:8px 6px}.lang{margin-left:auto}.shell{padding:12px}.heading{display:block}.heading h1{font-size:20px}.status{margin-top:10px;flex-wrap:wrap}.workspace{display:flex;flex-direction:column}.workspace>*{width:100%}.side{display:none}.right{display:flex;align-items:stretch}.editor-wrap{height:280px}.editor-input,.highlight,.gutter{font-size:12px;line-height:21px}.code-row{min-height:21px}.catalogue,.lad-layout,.help-grid{grid-template-columns:1fr}.decl-row{grid-template-columns:1fr 1fr}.decl-row button{justify-self:start}.trace-grid{gap:5px}.statbox{padding:8px}.statbox strong{font-size:18px}.panel-head button{font-size:11px}.lad-row{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Teaching Studio v1.6.1 — accessible layouts and projection controls. */
+#projectionBar{display:none}
+#projectMode{background:#ff7900;color:#161d24;border-color:#ff7900;font-weight:800}
+#projectMode:hover{background:#ff9b42}
+#themeMode,#fullMode,#menuMode{background:#283b49;color:#f3f7fa;border-color:#435766}
+#themeMode:hover,#fullMode:hover,#menuMode:hover{background:#3b5363}
+#menuMode{display:none}
+#projectionBar select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--panel);color:var(--ink);min-width:0}
+#projectionBar .font-controls{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#projectionBar input[type=range]{accent-color:#ff7900;width:100px}
+#projectionBar .font-value{min-width:53px;font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink)}
+#projectionBar .layout-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#projectionBar button[aria-pressed=true]{background:#ff7900;color:#111820;border-color:#ff7900}
+#projectionBar .proj-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px}
+#projectionBar .proj-row+.proj-row{border-top:1px solid var(--line)}
+#projectionLesson{flex:1;max-width:320px}
+#projSummary{font-weight:750;color:var(--muted);white-space:normal;min-width:150px}
+#projectionActions{flex:1;min-width:0}
+#projectionActions .editor-toolbar{border:0;padding:0}
+#projInfo{color:var(--muted);border-left:3px solid #ff7900;padding-left:9px;min-width:150px;max-width:100%;flex:1}
+#projectionBar .shortcuts{font-size:11px;color:var(--muted);margin-left:auto}
+body.projector{font-size:18px}
+body.projector .top{position:sticky;top:0;padding:8px 14px;gap:10px;min-height:56px}
+body.projector .brand{width:118px}
+body.projector .studio-name{font-size:16px}
+body.projector .studio-name small{font-size:10px;letter-spacing:.25px}
+body.projector #menuMode{display:inline-flex}
+body.projector .top .nav{display:none}
+body.projector.menu-open .top .nav{display:flex;flex-wrap:wrap;width:100%;order:10;margin-left:0}
+body.projector .top #projectMode{margin-left:auto}
+body.projector .shell{padding:12px 16px 24px;max-width:none}
+body.projector .heading{margin:0 0 10px}
+body.projector .heading h1{font-size:23px}
+body.projector .heading p{display:none}
+body.projector .heading .chip{font-size:15px}
+body.projector #projectionBar{display:block;position:sticky;top:var(--top-height,64px);z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 7px #0002;margin-bottom:12px;font-size:15px}
+body.projector #projectionBar button{padding:7px 10px;font-size:14px}
+body.projector #projectionBar .editor-toolbar button{font-size:15px;padding:8px 11px}
+body.projector:not([data-page=studio]) #projectionBar{display:none}
+body.projector .workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:12px;align-items:start}
+body.projector .workspace .side{display:none}
+body.projector .workspace .center{min-width:0}
+body.projector .right{grid-column:auto;display:flex;align-items:stretch;gap:12px;min-width:0}
+body.projector .panel-head{padding:11px 15px}
+body.projector .panel-head h2,body.projector .panel-head h3{font-size:19px}
+body.projector .eyebrow{font-size:12px;letter-spacing:.6px}
+body.projector .lesson-description{font-size:17px;padding:9px 14px}
+body.projector #lessonSelect{display:none}
+body.projector .editor-wrap{height:clamp(260px,46vh,580px)}
+body.projector .highlight,body.projector .editor-input,body.projector .gutter{
+ font-size:var(--teaching-font,18pt);line-height:1.45;font-family:var(--mono)
+}
+body.projector .gutter{flex:0 0 calc(var(--teaching-font,18pt) * 2.3);color:#d0dfeb;padding:13px 8px 13px 0}
+body.projector .highlight,body.projector .editor-input{padding:13px 14px}
+body.projector .code-row{min-height:1.45em}
+body.projector .code-row.current{background:#5d3c15;box-shadow:inset 5px 0 #ff9b35}
+body.projector .code-row.error{background:#792c3e;box-shadow:inset 5px 0 #ff657a}
+body.projector .kw{color:#ffc376}
+body.projector .var{color:#9cf3f0}
+body.projector .literal{color:#cef5a5}
+body.projector .comment{color:#b9c9d5}
+body.projector .fn{color:#e2c8ff}
+body.projector .editor-footer,body.projector .diag{font-size:15px}
+body.projector .exercise-bar{font-size:17px}
+body.projector .suggestions button{font-size:18px}
+body.projector .table-wrap{max-height:clamp(250px,40vh,550px)}
+body.projector table{font-size:17px}
+body.projector td,body.projector th{padding:12px 10px}
+body.projector td code,body.projector td .val{font-size:17px}
+body.projector td .type{font-size:13px}
+body.projector .scope{font-size:13px}
+body.projector .varinput{font-size:17px;width:90px}
+body.projector .toggle{font-size:15px;padding:7px 10px}
+body.projector .side-foot,body.projector .hint{font-size:15px}
+body.projector .plant-header{font-size:14px}
+body.projector .plant-header strong{font-size:15px}
+body.projector .equipment label{font-size:13px}
+body.projector .metric span{font-size:14px}
+body.projector .metric b{font-size:25px}
+body.projector .machine{min-height:145px}
+body.projector .trace-grid{padding:10px}
+body.projector .trace-list{max-height:180px}
+body.projector .trace-item{font-size:15px}
+body.projector .statbox span{font-size:13px}
+body.projector .statbox strong{font-size:25px}
+body.projector .course-card h3{font-size:23px}
+body.projector .course-card p,body.projector .course-card .num{font-size:17px}
+body.projector pre.ref{font-size:20px}
+body.projector .lad-row input,body.projector .lad-row select{font-size:18px}
+body.projector .lad-drawing{font-size:20px}
+body.projector .modal{font-size:18px}
+body.projector .footer{font-size:14px}
+body.projector .right #tutorPanel{display:none}
+body.projector[data-focus=editor] .workspace{grid-template-columns:minmax(0,1fr)}
+body.projector[data-focus=editor] .right{display:none}
+body.projector[data-focus=editor] .editor-wrap{height:clamp(350px,62vh,760px)}
+body.projector[data-focus=editor] .trace-panel{margin-top:12px}
+body.projector[data-focus=variables] .workspace,body.projector[data-focus=process] .workspace{grid-template-columns:minmax(0,1fr)}
+body.projector[data-focus=variables] .center,body.projector[data-focus=process] .center{display:none}
+body.projector[data-focus=variables] #processPanel,body.projector[data-focus=process] #varsPanel{display:none}
+body.projector[data-focus=variables] #varsPanel .table-wrap{max-height:none}
+body.projector[data-focus=variables] #varsPanel table{font-size:clamp(21px,2.1vw,32px)}
+body.projector[data-focus=variables] #varsPanel th,body.projector[data-focus=variables] #varsPanel td{padding:18px 24px}
+body.projector[data-focus=variables] #varsPanel td code,body.projector[data-focus=variables] #varsPanel td .val{font-size:1em}
+body.projector[data-focus=variables] #varsPanel td .type,body.projector[data-focus=variables] #varsPanel .scope{font-size:.72em}
+body.projector[data-focus=variables] #varsPanel .varinput,body.projector[data-focus=variables] #varsPanel .toggle{font-size:1em;width:auto;max-width:100%;padding:10px 14px}
+body.projector[data-focus=variables] #varsPanel .varinput{width:160px}
+body.projector[data-focus=process] #plant{padding:20px 28px}
+body.projector[data-focus=process] #plant .machine{min-height:clamp(190px,32vh,360px);gap:35px}
+body.projector[data-focus=process] #plant .equipment{width:clamp(130px,16vw,250px);transform:scale(1.45);transform-origin:center}
+body.projector[data-focus=process] #plant .wire{flex-basis:90px}
+body.projector[data-focus=process] #plant .drive{transform:scale(1.45);transform-origin:center}
+body.projector[data-focus=process] #plant .tank,body.projector[data-focus=process] #plant .pumps{transform:scale(1.45);transform-origin:center}
+body.projector[data-focus=process] #plant .data-bars{height:clamp(180px,24vh,300px);gap:25px}
+body.projector[data-focus=process] #plant .metric{padding:17px}
+body.projector[data-focus=process] #plant .metric span{font-size:20px}
+body.projector[data-focus=process] #plant .metric b{font-size:clamp(28px,3.5vw,52px)}
+body.projector[data-focus=process] #plant .plant-btn{font-size:19px;padding:13px}
+body[data-theme=dark]{--bg:#0e1720;--panel:#192733;--ink:#f1f6fa;--muted:#bacbd8;--line:#3b5061;--dark:#101922;--teal:#6ee4d9;--red:#ff96a7;--green:#76e6b0;--code:#0b151f;--code2:#162933}
+body[data-theme=dark] button{background:#263a48;color:#f1f6fa;border-color:#4c6474}
+body[data-theme=dark] button:hover{background:#3b5364}
+body[data-theme=dark] .primary,body[data-theme=dark] #projectMode,body[data-theme=dark] #projectionBar button[aria-pressed=true]{background:#ff901f;color:#111820;border-color:#ff901f}
+body[data-theme=dark] .primary:hover,body[data-theme=dark] #projectMode:hover{background:#ffaf5c}
+body[data-theme=dark] .teal{background:#174a4a;color:#a0fff3;border-color:#458a86}
+body[data-theme=dark] .danger{color:#ffb2bb}
+body[data-theme=dark] .panel,body[data-theme=dark] .course-card{background:var(--panel);border-color:var(--line)}
+body[data-theme=dark] .side .panel-head,body[data-theme=dark] th,body[data-theme=dark] .statbox{background:#253a49;color:#dceaf5}
+body[data-theme=dark] td,body[data-theme=dark] th,body[data-theme=dark] .trace-item,body[data-theme=dark] .testrow{border-color:#364e60}
+body[data-theme=dark] .lesson-btn{background:#192733;color:#e3edf4}
+body[data-theme=dark] .lesson-btn.active{background:#503821;color:#ffca91}
+body[data-theme=dark] .lesson-description{background:#20333f;color:#e2ecf3}
+body[data-theme=dark] .diag{background:#263b4b;color:#e2edf5}
+body[data-theme=dark] .diag.ok{background:#183f34;color:#a7f5c2}
+body[data-theme=dark] .diag.err{background:#512b35;color:#ffc3cc}
+body[data-theme=dark] .chip{background:#293f4f;color:#e0edf7}
+body[data-theme=dark] .chip.green{background:#215444;color:#b8ffda}
+body[data-theme=dark] .chip.red{background:#602f3d;color:#ffd4db}
+body[data-theme=dark] td .val{color:#f1ffff}
+body[data-theme=dark] td .type{color:#b8c9d6}
+body[data-theme=dark] .scope{background:#334958;color:#dce8f0}
+body[data-theme=dark] .scope.Input{background:#244767;color:#c5e5ff}
+body[data-theme=dark] .scope.Output{background:#21523c;color:#b6f8cf}
+body[data-theme=dark] .scope.Static{background:#583d20;color:#ffdcaa}
+body[data-theme=dark] .toggle{background:#334958;color:#f1f7fa}
+body[data-theme=dark] .toggle.on{background:#205c43;border-color:#4db47d;color:#c1ffda}
+body[data-theme=dark] .varinput,body[data-theme=dark] input:not(.editor-input):not([type=range]),body[data-theme=dark] select{background:#233746;color:#f0f7fa;border-color:#5a7485!important}
+body[data-theme=dark] .trace-item.current{background:#225455;color:#b5fff5}
+body[data-theme=dark] .trace-item span{color:#b2c6d5}
+body[data-theme=dark] .exercise-bar,body[data-theme=dark] .note{background:#422f1c;color:#ffe3b7;border-color:#80603a}
+body[data-theme=dark] .course-card .num{color:#ffbd72}
+body[data-theme=dark] .modal{background:var(--panel);color:var(--ink)}
+body[data-theme=dark] a{color:#93eee4}
+body[data-theme=dark] .testrow .pass{color:#92ffbc}
+body[data-theme=dark] .testrow .fail{color:#ffb2bd}
+body[data-theme=dark] .top .nav button{background:transparent;border:0;color:#b7c8d4}
+body[data-theme=dark] .top .nav button.active,body[data-theme=dark] .top .nav button:hover{background:#354b5a;color:white}
+@media(max-width:1100px){body.projector #projectionBar .shortcuts{display:none}body.projector .workspace{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr)}}
+@media(max-width:800px){body.projector .top{position:static;gap:7px}body.projector #projectionBar{position:static}body.projector .workspace{grid-template-columns:minmax(0,1fr)}body.projector .right{grid-column:1}body.projector .shell{padding:10px}body.projector .heading{display:block}body.projector .heading .status{margin-top:7px}body.projector #projectionBar .proj-row{gap:8px}body.projector #projectionLesson{flex-basis:100%;max-width:100%}body.projector #projectionActions{flex-basis:100%}body.projector[data-focus=process] #plant .equipment,body.projector[data-focus=process] #plant .drive,body.projector[data-focus=process] #plant .tank,body.projector[data-focus=process] #plant .pumps{transform:none}body.projector[data-focus=process] #plant{padding:12px}body.projector[data-focus=process] #plant .machine{gap:10px}body.projector[data-focus=variables] #varsPanel td,body.projector[data-focus=variables] #varsPanel th{padding:8px}body.projector[data-focus=variables] #varsPanel .varinput{max-width:100px}}
+#projDiagnostic{max-height:44px;overflow:auto;overflow-wrap:anywhere}
+/* Keep command bar on one line whenever possible on 16:9 projectors. */
+body.projector #projectionBar .proj-row{padding:6px 10px;gap:9px}
+body.projector #projectionActions{flex:0 1 auto}
+body.projector #projectionActions .spacer{display:none}
+body.projector #projInfo{flex:1 1 220px}
+body.projector[data-focus=all] .panel-head{padding:8px 12px}
+body.projector[data-focus=all] .lesson-description{padding:8px 12px}
+body.projector[data-focus=all] td,body.projector[data-focus=all] th{padding:8px 9px}
+body.projector[data-focus=all] .side-foot{padding:8px 10px;font-size:13px}
+body.projector[data-focus=all] .plant{padding:10px}
+body.projector[data-focus=all] .machine{min-height:105px;padding:8px 0}
+body.projector[data-focus=all] .metric{padding:6px 9px}
+body.projector[data-focus=all] .metric b{font-size:22px}
+@media(max-height:800px) and (min-width:801px){
+ body.projector .heading{margin-bottom:7px}
+ body.projector .heading h1{font-size:20px}
+ body.projector[data-focus=all] .editor-wrap{height:clamp(240px,44vh,350px)}
+ body.projector[data-focus=all] #varsPanel .table-wrap{max-height:260px}
+ body.projector[data-focus=process] #plant .machine{min-height:175px}
+ body.projector[data-focus=process] #plant .metric{padding:11px 15px}
+}
+@media(max-width:800px){body.projector #projectionActions{flex:1 1 100%}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="520" height="160"><g stroke-linejoin="round" stroke-linecap="round"><path d="M20 106 V61 A52 52 0 0 1 124 61 V106" fill="none" stroke="#FF7900" stroke-width="10"/><rect x="26" y="50" width="92" height="71" rx="8" fill="none" stroke="#121820" stroke-width="8"/><path d="M78 51 V120 M92 67 H106 M92 82 H106 M92 97 H106" fill="none" stroke="#121820" stroke-width="6"/><path d="M42 67 H61 M42 82 H61 M42 97 H61" stroke="#00B8B0" stroke-width="7"/><path d="M35 131 H66 L79 142 H115" fill="none" stroke="#FF7900" stroke-width="6"/><circle cx="119" cy="142" r="5" fill="#00B8B0"/></g><g transform="translate(166 99)"><path fill="#FF7900" transform="translate(0 0) scale(1 -1)" d="M10.440 46.660 L30.410 46.660 Q37.750 46.660 41.890 43.300 Q46.030 39.940 46.030 33.970 Q46.030 30.310 44.650 27.010 Q43.280 23.720 40.720 21.250 Q37.940 18.590 34.090 17.390 Q30.250 16.190 24.440 16.190 L16.500 16.190 L13.380 0.000 L1.340 0.000 L10.440 46.660 Z M20.810 37.940 L18.250 24.910 L24.910 24.910 Q29.160 24.910 31.410 26.910 Q33.660 28.910 33.660 32.720 Q33.660 35.250 32.050 36.590 Q30.440 37.940 27.410 37.940 L20.810 37.940 Z M57.346 46.660 L69.376 46.660 L62.066 9.090 L83.126 9.090 L81.406 0.000 L48.246 0.000 L57.346 46.660 Z M126.468 2.190 Q122.157 0.660 118.188 -0.120 Q114.218 -0.910 110.657 -0.910 Q101.248 -0.910 95.618 4.250 Q89.998 9.410 89.998 17.910 Q89.998 23.500 91.778 28.450 Q93.567 33.410 97.028 37.500 Q101.127 42.310 106.888 44.900 Q112.657 47.500 119.317 47.500 Q122.938 47.500 126.588 46.640 Q130.248 45.780 134.028 44.030 L132.097 34.380 Q129.097 36.660 126.058 37.720 Q123.028 38.780 119.567 38.780 Q112.347 38.780 107.468 33.220 Q102.597 27.660 102.597 19.310 Q102.597 13.940 105.597 10.870 Q108.597 7.810 113.877 7.810 Q117.028 7.810 120.578 8.950 Q124.127 10.090 128.528 12.530 L126.468 2.190 Z"/><path fill="#121820" transform="translate(142.0275 0) scale(1 -1)" d="M14.220 5.060 L10.630 -13.310 L-0.630 -13.310 L8.780 35.000 L20.030 35.000 L19.000 29.880 Q21.560 32.940 24.370 34.390 Q27.190 35.840 30.530 35.840 Q36.440 35.840 39.870 32.090 Q43.310 28.340 43.310 21.880 Q43.310 17.840 42.110 14.030 Q40.910 10.220 38.660 7.090 Q35.810 3.160 32.230 1.120 Q28.660 -0.910 24.560 -0.910 Q20.970 -0.910 18.450 0.540 Q15.940 2.000 14.220 5.060 Z M25.970 27.720 Q21.660 27.720 18.920 23.730 Q16.190 19.750 16.190 13.380 Q16.190 10.500 17.730 8.860 Q19.280 7.220 22.030 7.220 Q26.250 7.220 29.000 11.140 Q31.750 15.060 31.750 21.190 Q31.750 24.380 30.260 26.050 Q28.780 27.720 25.970 27.720 Z M86.062 16.190 L85.692 14.410 L59.502 14.410 Q59.502 14.220 59.473 13.860 Q59.443 13.500 59.443 13.310 Q59.443 9.910 61.483 8.220 Q63.532 6.530 67.623 6.530 Q71.153 6.530 75.073 7.590 Q79.002 8.660 83.312 10.750 L81.593 2.060 Q77.502 0.560 73.453 -0.170 Q69.403 -0.910 65.222 -0.910 Q57.032 -0.910 52.572 2.870 Q48.123 6.660 48.123 13.560 Q48.123 17.560 49.543 21.320 Q50.973 25.090 53.693 28.220 Q56.903 31.970 61.383 33.900 Q65.873 35.840 71.343 35.840 Q78.442 35.840 82.612 32.060 Q86.782 28.280 86.782 21.880 Q86.782 20.630 86.612 19.230 Q86.442 17.840 86.062 16.190 Z M75.502 21.310 Q75.593 21.720 75.642 22.140 Q75.692 22.560 75.692 22.970 Q75.692 25.470 74.192 26.940 Q72.692 28.410 70.123 28.410 Q66.843 28.410 64.543 26.610 Q62.253 24.810 61.032 21.310 L75.502 21.310 Z M108.879 7.220 Q113.189 7.220 115.889 11.190 Q118.599 15.160 118.599 21.560 Q118.599 24.470 117.079 26.090 Q115.559 27.720 112.849 27.720 Q108.599 27.720 105.849 23.800 Q103.099 19.880 103.099 13.750 Q103.099 10.560 104.579 8.890 Q106.059 7.220 108.879 7.220 Z M120.659 29.880 L124.279 48.630 L135.559 48.630 L126.099 0.000 L114.809 0.000 L115.849 5.060 Q113.279 2.000 110.469 0.540 Q107.659 -0.910 104.309 -0.910 Q98.409 -0.910 94.969 2.840 Q91.529 6.590 91.529 13.060 Q91.529 17.090 92.729 20.900 Q93.939 24.720 96.189 27.840 Q99.029 31.780 102.609 33.810 Q106.189 35.840 110.279 35.840 Q113.879 35.840 116.389 34.390 Q118.909 32.940 120.659 29.880 Z M143.811 35.000 L155.061 35.000 L148.221 0.000 L137.001 0.000 L143.811 35.000 Z M146.441 48.630 L157.691 48.630 L155.911 39.500 L144.621 39.500 L146.441 48.630 Z M178.029 15.750 Q173.849 15.750 171.699 14.450 Q169.559 13.160 169.559 10.630 Q169.559 8.720 170.829 7.620 Q172.099 6.530 174.309 6.530 Q177.749 6.530 180.059 8.610 Q182.379 10.690 183.159 14.470 L183.409 15.750 L178.029 15.750 Z M195.499 19.970 L191.599 0.000 L180.409 0.000 L181.349 5.190 Q178.599 2.060 175.529 0.570 Q172.469 -0.910 168.879 -0.910 Q163.909 -0.910 160.979 1.670 Q158.059 4.250 158.059 8.630 Q158.059 15.310 163.229 18.860 Q168.409 22.410 178.159 22.410 L184.749 22.410 L184.879 23.280 Q184.969 23.720 184.979 23.900 Q184.999 24.090 184.999 24.250 Q184.999 26.310 183.049 27.360 Q181.099 28.410 177.249 28.410 Q173.779 28.410 170.529 27.690 Q167.279 26.970 164.249 25.530 L165.939 34.060 Q169.439 34.940 173.109 35.390 Q176.779 35.840 180.719 35.840 Q188.499 35.840 192.279 33.170 Q196.059 30.500 196.059 25.030 Q196.059 23.970 195.919 22.700 Q195.779 21.440 195.499 19.970 Z"/></g><path d="M170 117 H504" stroke="#00B8B0" stroke-width="5"/></svg></div><div class="studio-name">SCL Teaching Studio<small>PLCpedia v1.6.1 · S7-1200 / TIA V17</small></div><nav class="nav"><button class="active" data-page="studio" data-es="Estudio" data-en="Studio">Estudio</button><button data-page="course" data-es="Curso" data-en="Course">Curso</button><button data-page="practice" data-es="Prácticas" data-en="Exercises">Prácticas</button><button data-page="lad" data-es="LAD → SCL" data-en="LAD → SCL">LAD → SCL</button><button data-page="help" data-es="Ayuda" data-en="Help">Ayuda</button></nav><button id="menuMode" title="Mostrar u ocultar menú" aria-pressed="false">Menú</button><button id="projectMode" aria-pressed="false">Proyector</button><button id="themeMode" title="Cambiar tema" aria-pressed="false">☾</button><button id="fullMode" title="Pantalla completa">⛶</button><button class="lang" id="lang">EN</button></header>
+<main class="shell">
+<div class="heading"><div><h1 id="pageTitle">Estudio de programación SCL</h1><p id="pageSubtitle">Aprendizaje visual y ejecución de lógica para el S7-1214C.</p></div><div class="status"><span id="runStatus" class="chip"><i class="dot"></i>STOP virtual</span><span class="chip" data-es="Sin conexión al PLC" data-en="No PLC connection">Sin conexión al PLC</span></div></div>
+<section id="studio" class="page active">
+<div id="projectionBar" aria-label="Controles de proyección">
+ <div class="proj-row">
+  <select id="projectionLesson" aria-label="Unidad de aprendizaje"></select>
+  <div class="layout-controls" role="group" aria-label="Vista ampliada">
+   <button data-focus-view="all" data-es="Todo" data-en="All" aria-pressed="true">Todo</button>
+   <button data-focus-view="editor" data-es="Editor" data-en="Editor" aria-pressed="false">Editor</button>
+   <button data-focus-view="variables" data-es="Variables" data-en="Variables" aria-pressed="false">Variables</button>
+   <button data-focus-view="process" data-es="Proceso" data-en="Process" aria-pressed="false">Proceso</button>
+  </div>
+  <div class="font-controls"><span data-es="Letra SCL" data-en="SCL font">Letra SCL</span><button id="fontDown" aria-label="Reducir letra">−</button><input type="range" id="projectFont" min="18" max="40" step="1" value="18" aria-label="Tamaño de letra SCL"><button id="fontUp" aria-label="Aumentar letra">+</button><output id="fontValue" class="font-value" for="projectFont">18 pt</output></div>
+  <span class="shortcuts">F2 · F8 · F9</span>
+ </div>
+ <div class="proj-row"><div id="projectionActions"></div><div id="projInfo"><div id="projSummary">Ciclo 0 · 0.0 s</div><div id="projDiagnostic" style="font-size:13px"></div></div></div>
+</div>
+<div class="workspace">
+<aside class="panel side"><div class="panel-head"><h2 data-es="Ruta de aprendizaje" data-en="Learning path">Ruta de aprendizaje</h2><span id="progress" class="chip">0/12</span></div><div class="lesson-list" id="lessonList"></div><div class="side-foot"><b>S7-1214C</b><br><span data-es="M.C. Alejandro Triunfo Cruz · TecNM Campus Culiacán" data-en="M.C. Alejandro Triunfo Cruz · TecNM Campus Culiacán">M.C. Alejandro Triunfo Cruz · TecNM Campus Culiacán</span></div></aside>
+<div class="center">
+<section class="panel"><div class="panel-head"><div class="project-label"><span class="eyebrow" id="topic"></span><h2 id="lessonTitle"></h2></div><select id="lessonSelect" aria-label="Lesson" style="max-width:160px;padding:6px;border-radius:6px;border:1px solid #cbd7df"></select></div><div class="lesson-description" id="lessonDescription"></div><div class="exercise-bar" id="exerciseBar"></div>
+<div id="toolbarHome" hidden></div><div class="editor-toolbar" id="mainToolbar"><button id="compile" class="teal" data-es="✓ Verificar" data-en="✓ Check">✓ Verificar</button><button id="scan" class="primary" data-es="▶ Ciclo" data-en="▶ Scan">▶ Ciclo</button><button id="step" data-es="↳ Paso" data-en="↳ Step">↳ Paso</button><button id="run" data-es="▷ RUN" data-en="▷ RUN">▷ RUN</button><button id="stop" data-es="■ STOP" data-en="■ STOP">■ STOP</button><button id="reset" title="Reset" data-es="Reiniciar" data-en="Reset">Reiniciar</button><span class="spacer"></span><button id="exportScl" title="SCL source">.scl ↓</button><button id="projectBtn" data-es="Proyecto" data-en="Project">Proyecto</button></div>
+<div class="editor-wrap"><div class="gutter" id="gutter" aria-hidden="true">1</div><div class="editor-content"><pre class="highlight" id="highlight" aria-hidden="true"></pre><textarea class="editor-input" id="code" aria-label="SCL code editor" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea><div class="suggestions" id="suggestions" aria-label="SCL suggestions"></div></div></div>
+<div class="editor-footer"><span id="editorStatus">SCL · UTF-8</span><span id="location">Ln 1, Col 1</span><span>OB/FB · 100 ms</span></div><div class="diag" id="diagnostic" role="status"></div><div class="test-results" id="testResults"></div>
+</section>
+<section class="panel trace-panel"><div class="panel-head"><h3 data-es="Ciclo de trabajo · seguimiento" data-en="Work cycle · trace">Ciclo de trabajo · seguimiento</h3><span id="phase" class="chip" data-es="Listo" data-en="Ready">Listo</span></div><div class="trace-grid"><div class="statbox"><span data-es="Ciclos completados" data-en="Completed scans">Ciclos completados</span><strong id="cycleCount">0</strong></div><div class="statbox"><span data-es="Tiempo virtual" data-en="Virtual time">Tiempo virtual</span><strong id="virtualTime">0.0 s</strong></div><div class="statbox"><span data-es="Pasos del último ciclo" data-en="Last scan steps">Pasos del último ciclo</span><strong id="stepCount">0</strong></div></div><div class="trace-list" id="traceList"></div></section>
+</div>
+<div class="right"><section class="panel" id="varsPanel"><div class="panel-head"><h3 data-es="Interfaz de variables" data-en="Variable interface">Interfaz de variables</h3><button id="editVars" data-es="Editar" data-en="Edit">Editar</button></div><div class="table-wrap"><table><thead><tr><th data-es="Variable / tipo" data-en="Variable / type">Variable / tipo</th><th data-es="Sección" data-en="Section">Sección</th><th data-es="Valor" data-en="Value">Valor</th></tr></thead><tbody id="variables"></tbody></table></div><div class="side-foot" data-es="Modifica entradas. Las salidas se actualizan al ejecutar el programa." data-en="Change inputs. Outputs update when the program runs.">Modifica entradas. Las salidas se actualizan al ejecutar el programa.</div></section>
+<section class="panel" id="processPanel"><div class="panel-head"><h3 data-es="Proceso virtual" data-en="Virtual process">Proceso virtual</h3><span class="chip" data-es="Didáctico" data-en="Training">Didáctico</span></div><div id="plant" class="plant"></div></section>
+<section class="panel" id="tutorPanel"><div class="panel-head"><h3 data-es="Tutor SCL" data-en="SCL tutor">Tutor SCL</h3><span class="eyebrow" data-es="LOCAL" data-en="LOCAL">LOCAL</span></div><div class="panel-body"><div id="tutor" class="hint"></div><button id="hintBtn" class="teal" style="margin-top:9px;width:100%" data-es="Explicar código" data-en="Explain code">Explicar código</button><p class="hint" data-es="Ayuda basada en reglas; no usa un modelo de IA generativa." data-en="Rule-based help; no generative AI model.">Ayuda basada en reglas; no usa un modelo de IA generativa.</p></div></section>
+</div></div>
+</section>
+<section id="course" class="page"><div class="note" data-es="12 unidades de dificultad progresiva. Abre un ejemplo, modifica entradas y ejecuta ciclos. El código y los identificadores se mantienen en SCL; el resto de la interfaz puede cambiar de idioma." data-en="12 progressive units. Open an example, change inputs and run scans. SCL code and identifiers stay unchanged; the interface is bilingual."></div><div class="catalogue" id="courseGrid"></div></section>
+<section id="practice" class="page"><div class="note" data-es="Modo alumno: cada ejercicio comienza con código incompleto y 3 pruebas automáticas aisladas. Evalúa la lógica, no sustituye una revisión docente." data-en="Student mode: each exercise starts with incomplete code and 3 isolated automated tests. It evaluates logic, not a teacher's full review."></div><div class="catalogue" id="practiceGrid"></div></section>
+<section id="lad" class="page"><div class="note" data-es="Conversor de redes booleanas simples. Contactos en serie equivalen a AND; ramas paralelas, a OR. No convierte redes con temporizadores ni proyectos TIA completos." data-en="Simple Boolean rung converter. Series contacts map to AND; parallel branches map to OR. It does not convert timers or complete TIA projects."></div><div class="lad-layout"><section class="panel"><div class="panel-head"><h2 data-es="Construir red LAD" data-en="Build LAD rung">Construir red LAD</h2></div><div class="panel-body"><div id="ladRows"></div><button id="addContact" data-es="+ Contacto" data-en="+ Contact">+ Contacto</button><p><label data-es="Bobina de salida" data-en="Output coil">Bobina de salida</label><input id="ladCoil" class="varinput" value="Motor" style="width:100%;margin-top:5px"></p><div class="lad-drawing" id="ladDrawing"></div></div></section><section class="panel"><div class="panel-head"><h2 data-es="Código SCL equivalente" data-en="Equivalent SCL code">Código SCL equivalente</h2></div><div class="panel-body"><pre class="ref" id="ladCode"></pre><button id="openLad" class="primary" data-es="Abrir en editor SCL" data-en="Open in SCL editor">Abrir en editor SCL</button></div></section></div></section>
+<section id="help" class="page"><div class="help-grid">
+<section class="panel"><div class="panel-head"><h2 data-es="Cómo practicar" data-en="How to practice">Cómo practicar</h2></div><div class="panel-body" id="helpText"></div></section>
+<section class="panel"><div class="panel-head"><h2 data-es="Referencia rápida" data-en="Quick reference">Referencia rápida</h2></div><div class="panel-body"><pre class="ref">#Salida := #Entrada AND NOT #Paro;
+IF #Temp >= 65.0 THEN
+    #Salida := TRUE;
+END_IF;
+
+WHILE #i &lt; 4 DO
+    #i := #i + 1;
+END_WHILE;
+
+REPEAT
+    #i := #i - 1;
+UNTIL #i = 0
+END_REPEAT;
+
+#T1(IN := #Marcha, PT := T#2s);</pre><p data-es="Consulta la ayuda de STEP 7 V17 para formatos y tipos reales de CPU." data-en="Consult STEP 7 V17 help for real CPU formats and types."></p><a href="https://support.industry.siemens.com/cs/attachments/109814829/s71200_system_manual_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens · S7-1200 System Manual V4.6 (EN)</a></div></section>
+</div></section>
+<footer class="footer"><span>PLCpedia v1.6.1 · © PLCpedia · <span data-es="Simulador educativo independiente. No afiliado a Siemens." data-en="Independent educational simulator. Not affiliated with Siemens.">Simulador educativo independiente. No afiliado a Siemens.</span></span><div class="linkbar" id="integrationLinks"></div></footer></main>
+<dialog id="declModal" class="modal"><div class="panel-head"><h2 data-es="Editar interfaz del bloque" data-en="Edit block interface">Editar interfaz del bloque</h2><button class="close" data-close="declModal">×</button></div><div class="panel-body"><p class="hint" data-es="Nombre sin #; tipos BOOL, INT, DINT, REAL, TIME, TON y ARRAY[0..3] OF REAL. Inicial: número, true/false o arreglo JSON. TON: inicial null; sección Static." data-en="Name without #; BOOL, INT, DINT, REAL, TIME, TON and ARRAY[0..3] OF REAL. Initial: number, true/false or JSON array. TON: initial null; Static section."></p><div id="declRows"></div><button id="addVar" data-es="+ Variable" data-en="+ Variable">+ Variable</button><p id="declError" class="hint"></p></div><div class="modal-foot"><button data-close="declModal" data-es="Cancelar" data-en="Cancel">Cancelar</button><button class="primary" id="saveVars" data-es="Aplicar y reiniciar" data-en="Apply and reset">Aplicar y reiniciar</button></div></dialog>
+<dialog id="projectModal" class="modal"><div class="panel-head"><h2 data-es="Proyecto SCL" data-en="SCL project">Proyecto SCL</h2><button data-close="projectModal">×</button></div><div class="panel-body"><p data-es="Guarda el código y la interfaz juntos en JSON. Carga un proyecto exportado desde este estudio. También puedes descargar la declaración de variables como CSV y el cuerpo del bloque en SCL." data-en="Save the code and interface together as JSON. Load a project exported from this studio. You can also download the variable declaration as CSV and block body as SCL."></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="exportJson">JSON ↓</button><button id="exportCsv">CSV ↓</button><button id="importJson" data-es="Cargar JSON" data-en="Load JSON">Cargar JSON</button><button id="saveLocal" data-es="Guardar local" data-en="Save locally">Guardar local</button><button id="loadLocal" data-es="Recuperar local" data-en="Restore local">Recuperar local</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div><p class="hint" id="projectInfo"></p></div></dialog>
+<script>(function(global){
+"use strict";
+const up=s=>String(s).toUpperCase();
+class SCLError extends Error{constructor(msg,line=1){super(msg);this.line=line}}
+function fail(msg,line){throw new SCLError(msg,line)}
+function lex(src){
+ let i=0,line=1,ts=[];
+ while(i<src.length){
+  let s=src.slice(i),m;
+  if((m=s.match(/^\s+/))){line+=(m[0].match(/\n/g)||[]).length;i+=m[0].length;continue}
+  if(s.startsWith('//')){i+=s.indexOf('\n')<0?s.length:s.indexOf('\n');continue}
+  if(s.startsWith('(*')){let end=s.indexOf('*)',2);if(end<0)fail('Comentario sin cerrar / Unclosed comment',line);let v=s.slice(0,end+2);line+=(v.match(/\n/g)||[]).length;i+=v.length;continue}
+  let type,v;
+  if((m=s.match(/^T#(?:\d+(?:\.\d+)?(?:MS|S|M|H))+/i))){type='time';v=m[0]}
+  else if((m=s.match(/^\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?/))){type='num';v=m[0]}
+  else if((m=s.match(/^#?[A-Za-z_][A-Za-z_0-9]*/))){type='word';v=m[0]}
+  else if((m=s.match(/^"[^"\n]+"/))){type='word';v=m[0]}
+  else if((m=s.match(/^(?::=|=>|<=|>=|<>|\*\*|\.\.|[+\-*/=<>;:,().\[\]&])/))){type='sym';v=m[0]}
+  else fail('Símbolo no admitido / Unsupported symbol: '+s[0],line);
+  ts.push({type,v,k:up(v),line});i+=v.length;
+ }
+ return [...ts,{type:'eof',v:'<EOF>',k:'<EOF>',line}];
+}
+const prec={'OR':1,'XOR':2,'AND':3,'&':3,'=':4,'<>':4,'<':5,'>':5,'<=':5,'>=':5,'+':6,'-':6,'*':7,'/':7,'MOD':7,'**':9};
+class Parser{
+ constructor(src){this.t=lex(src);this.i=0}
+ p(){return this.t[this.i]}
+ take(){return this.t[this.i++]}
+ is(k){return this.p().k===k}
+ eat(k){if(this.is(k))return this.take();return null}
+ need(k){let t=this.eat(k);if(!t)fail('Se esperaba / Expected '+k+'; encontrado / found '+this.p().v,this.p().line);return t}
+ word(){let t=this.take();if(t.type!=='word')fail('Identificador esperado / Identifier expected',t.line);return t}
+ ref(t){let indexes=[],prop=null;while(this.eat('[')){indexes.push(this.expr());this.need(']')}if(this.eat('.'))prop=this.word().k;return {kind:'ref',name:up(t.v.replace(/^#/,'').replace(/^"|"$/g,'')),indexes,prop,line:t.line}}
+ args(){this.need('(');let a=[];if(!this.is(')'))do{let n=null;if(this.p().type==='word'&&this.t[this.i+1]?.k===':='){n=this.take().k;this.take()}a.push({n,e:this.expr()})}while(this.eat(','));this.need(')');return a}
+ atom(){
+  let t=this.take();
+  if(t.v==='('){let e=this.expr();this.need(')');return e}
+  if(['NOT','+','-'].includes(t.k))return {kind:'un',op:t.k,e:this.expr(8),line:t.line};
+  if(t.k==='TRUE'||t.k==='FALSE')return {kind:'const',v:t.k==='TRUE',type:'BOOL',line:t.line};
+  if(t.type==='num')return {kind:'const',v:Number(t.v),type:/[.E]/i.test(t.v)?'REAL':'DINT',line:t.line};
+  if(t.type==='time'){let ms=0;for(const m of t.v.slice(2).matchAll(/(\d+(?:\.\d+)?)(MS|S|M|H)/gi))ms+=Number(m[1])*({MS:1,S:1000,M:60000,H:3600000}[up(m[2])]);return {kind:'const',v:ms,type:'TIME',line:t.line}}
+  if(t.type==='word'){if(this.is('('))return {kind:'func',name:t.k,args:this.args(),line:t.line};return this.ref(t)}
+  fail('Expresión esperada / Expected expression',t.line);
+ }
+ expr(min=1){let a=this.atom();while((prec[this.p().k]||0)>=min){let t=this.take();a={kind:'bin',op:t.k,a,b:this.expr(prec[t.k]+(t.k==='**'?0:1)),line:t.line}}return a}
+ list(stops=[],caseMode=false){let out=[];while(!stops.includes(this.p().k)&&!this.is('<EOF>')){if(caseMode&&this.caseLabel())break;out.push(this.stmt())}return out}
+ caseLabel(){return this.p().type==='num'||(this.is('-')&&this.t[this.i+1]?.type==='num')}
+ stmt(){
+  let t=this.take(),line=t.line;
+  if(t.k==='IF'){let branches=[];let c=this.expr();this.need('THEN');branches.push({c,body:this.list(['ELSIF','ELSE','END_IF'])});while(this.eat('ELSIF')){let c=this.expr();this.need('THEN');branches.push({c,body:this.list(['ELSIF','ELSE','END_IF'])})}let other=this.eat('ELSE')?this.list(['END_IF']):[];this.need('END_IF');this.need(';');return {kind:'if',branches,other,line}}
+  if(t.k==='CASE'){let e=this.expr();this.need('OF');let cases=[];while(this.caseLabel()){let vals=[];do{let sign=this.eat('-')?-1:1;let a=this.take();if(a.type!=='num'||!Number.isInteger(+a.v))fail('CASE: entero / integer',a.line);let lo=sign*+a.v,hi=lo;if(this.eat('..')){let sign=this.eat('-')?-1:1;let b=this.take();if(b.type!=='num'||!Number.isInteger(+b.v))fail('CASE: entero / integer',b.line);hi=sign*+b.v}vals.push([lo,hi])}while(this.eat(','));this.need(':');cases.push({vals,body:this.list(['ELSE','END_CASE'],true)})}let other=this.eat('ELSE')?this.list(['END_CASE']):[];this.need('END_CASE');this.need(';');return {kind:'case',e,cases,other,line}}
+  if(t.k==='FOR'){let target=this.ref(this.word());this.need(':=');let start=this.expr();this.need('TO');let end=this.expr(),step=this.eat('BY')?this.expr():{kind:'const',type:'DINT',v:1,line};this.need('DO');let body=this.list(['END_FOR']);this.need('END_FOR');this.need(';');return {kind:'for',target,start,end,step,body,line}}
+  if(t.k==='WHILE'){let c=this.expr();this.need('DO');let body=this.list(['END_WHILE']);this.need('END_WHILE');this.need(';');return {kind:'while',c,body,line}}
+  if(t.k==='REPEAT'){let body=this.list(['UNTIL']);this.need('UNTIL');let c=this.expr();this.need('END_REPEAT');this.need(';');return {kind:'repeat',body,c,line}}
+  if(t.type!=='word')fail('Instrucción esperada / Expected statement',line);
+  if(this.is('(')){let name=up(t.v.replace(/^#/,''));let args=this.args();this.need(';');return {kind:'call',name,args,line}}
+  let target=this.ref(t);this.need(':=');let e=this.expr();this.need(';');return {kind:'assign',target,e,line}
+ }
+ parse(){let out=this.list();this.need('<EOF>');return out}
+}
+const arrayInfo=t=>{let m=up(t).match(/^ARRAY\s*\[(-?\d+)\.\.(-?\d+)\]\s*OF\s*(BOOL|INT|DINT|REAL)$/);return m?{lo:+m[1],hi:+m[2],base:m[3]}:null};
+const normName=n=>up(n.replace(/^#/,''));
+const copy=o=>JSON.parse(JSON.stringify(o));
+function num(v,l){if(typeof v.v!=='number'||!Number.isFinite(v.v))fail('Tipo numérico requerido / Numeric type required',l);return v.v}
+function bool(v,l){if(typeof v.v!=='boolean')fail('BOOL requerido / BOOL required',l);return v.v}
+function convert(v,t,l){if(t==='BOOL'){if(typeof v!=='boolean')fail('Asignación BOOL incompatible / Incompatible BOOL assignment',l);return v}if(typeof v!=='number'||!Number.isFinite(v))fail('Asignación numérica incompatible / Incompatible numeric assignment',l);if(t==='INT'||t==='DINT'||t==='TIME'){if(!Number.isInteger(v))fail('Se requiere entero o conversión explícita / Integer or explicit conversion required',l);let low=t==='INT'?-32768:t==='DINT'?-2147483648:0;let high=t==='INT'?32767:2147483647;if(v<low||v>high)fail('Fuera de rango / Out of range: '+t,l)}return v}
+function init(d){
+ let a=arrayInfo(d.type);if(a){let n=a.hi-a.lo+1;if(n<1||n>64)fail('ARRAY: 1–64 elementos / elements');let init=Array.isArray(d.initial)?d.initial:Array(n).fill(a.base==='BOOL'?false:0);if(init.length!==n)fail('ARRAY: longitud / length');return init.map(v=>convert(v,a.base,1))}
+ if(d.type==='TON')return {Q:false,ET:0};
+ let v=d.initial;if(d.type==='BOOL')v=v===true||String(v).toLowerCase()==='true';else v=Number(v??0);return convert(v,d.type,1);
+}
+function getDecls(decls){let map={};for(let d of decls){let n=normName(d.name);if(!/^[A-Z_][A-Z_0-9]*$/.test(n)||Object.hasOwn(map,n))fail('Variable inválida o repetida / Invalid or duplicate variable: '+d.name);let type=up(d.type);if(!['BOOL','INT','DINT','REAL','TIME','TON'].includes(type)&&!arrayInfo(type))fail('Tipo no admitido / Unsupported type: '+type);map[n]={...d,type};init(map[n])}return map}
+function createMemory(decls){let m=Object.create(null);for(let [n,d] of Object.entries(getDecls(decls)))m[n]=init(d);return m}
+const value=(v,type)=>({v,type});
+const allowedFunctions=new Set(['ABS','MIN','MAX','LIMIT','SQRT','ROUND','TRUNC','INT_TO_REAL','DINT_TO_REAL','REAL_TO_INT','REAL_TO_DINT','NORM_X','SCALE_X','SQR']);
+function run(ast,decls,mem,options={}){
+ const ds=getDecls(decls),m=copy(mem),dt=options.dt??100,trace=[],timerCalled=new Set();let steps=0;let max=options.maxSteps||2000;
+ function tick(line){if(++steps>max)fail('Límite de ejecución: posible bucle infinito / Execution limit: possible infinite loop',line)}
+ function record(line,desc){if(trace.length<500)trace.push({line,desc,values:copy(m)})}
+ function loc(r){let d=Object.hasOwn(ds,r.name)?ds[r.name]:null;if(!d)fail('Variable no declarada / Undeclared variable: #'+r.name,r.line);let a=arrayInfo(d.type);if(r.prop){if(d.type!=='TON'||!['Q','ET'].includes(r.prop)||r.indexes.length)fail('Miembro no admitido / Unsupported member',r.line);return {d,type:r.prop==='Q'?'BOOL':'TIME',get:()=>m[r.name][r.prop],set:null}}
+  if(a){if(r.indexes.length!==1)fail('Índice ARRAY requerido / ARRAY index required',r.line);let i=num(ev(r.indexes[0]),r.line);if(!Number.isInteger(i)||i<a.lo||i>a.hi)fail('Índice fuera de rango / Index out of range',r.line);return {d,type:a.base,get:()=>m[r.name][i-a.lo],set:v=>m[r.name][i-a.lo]=v}}
+  if(r.indexes.length||d.type==='TON')fail('Referencia no admitida / Unsupported reference',r.line);return {d,type:d.type,get:()=>m[r.name],set:v=>m[r.name]=v};
+ }
+ function write(r,v){let q=loc(r);if(q.d.section==='Input'||!q.set)fail('Variable de solo lectura / Read-only variable: #'+r.name,r.line);if(q.type==='TIME'&&v.type!=='TIME')fail('TIME requiere literal TIME / TIME requires TIME value',r.line);q.set(convert(v.v,q.type,r.line))}
+ function callFunc(e){
+  if(!allowedFunctions.has(e.name))fail('Función no admitida / Unsupported function: '+e.name,e.line);
+  let vals=e.args.map(x=>({n:x.n,...ev(x.e)})),l=e.line;
+  let ns=vals.map(x=>num(x,l));
+  let named=n=>{let q=vals.find(x=>x.n===n);if(!q)fail('Falta parámetro / Missing parameter: '+n,l);return num(q,l)};
+  let len=k=>{if(ns.length!==k)fail('Número de parámetros incorrecto / Wrong parameter count',l)};
+  let f=e.name,r,type='REAL';
+  if(f==='NORM_X'||f==='SCALE_X'){let a=named('MIN'),b=named('MAX'),v=named('VALUE');len(3);if(f==='NORM_X'){if(b===a)fail('MIN = MAX',l);r=(v-a)/(b-a)}else r=a+v*(b-a)}
+  else if(f==='LIMIT'){let a=named('MN'),b=named('MX'),v=named('IN');len(3);if(a>b)fail('MN > MX',l);r=Math.max(a,Math.min(v,b))}
+  else if(f==='MIN'||f==='MAX'){if(ns.length<2)fail('Se requieren dos operandos / Two operands required',l);r=Math[f.toLowerCase()](...ns)}
+  else {len(1);let x=ns[0];switch(f){case 'ABS':r=Math.abs(x);break;case 'SQRT':r=Math.sqrt(x);break;case 'SQR':r=x*x;break;case 'ROUND':case 'REAL_TO_INT':case 'REAL_TO_DINT':{let low=Math.floor(x),frac=x-low;r=frac===0.5?(low%2===0?low:low+1):Math.round(x);type=f==='REAL_TO_INT'?'INT':'DINT';break}case 'TRUNC':r=Math.trunc(x);type='DINT';break;default:r=x}}
+  if(!Number.isFinite(r))fail('Resultado matemático inválido / Invalid mathematical result',l);return value(convert(r,type,l),type);
+ }
+ function ev(e){tick(e.line);switch(e.kind){
+  case 'const':return value(e.v,e.type);
+  case 'ref':{let q=loc(e);return value(q.get(),q.type)}
+  case 'func':return callFunc(e);
+  case 'un':{let a=ev(e.e);return e.op==='NOT'?value(!bool(a,e.line),'BOOL'):value(e.op==='-'?-num(a,e.line):num(a,e.line),a.type)}
+  case 'bin':{let a=ev(e.a),b=ev(e.b),op=e.op,l=e.line;if(['AND','&','OR','XOR'].includes(op)){let x=bool(a,l),y=bool(b,l);return value(op==='AND'||op==='&'?x&&y:op==='OR'?x||y:x!==y,'BOOL')}
+    if(['=','<>'].includes(op)){if(typeof a.v!==typeof b.v)fail('Comparación de tipos incompatibles / Incompatible comparison',l);return value(op==='='?a.v===b.v:a.v!==b.v,'BOOL')}
+    let x=num(a,l),y=num(b,l);if(['<','>','<=','>='].includes(op))return value(op==='<'?x<y:op==='>'?x>y:op==='<='?x<=y:x>=y,'BOOL');
+    if((op==='/'||op==='MOD')&&y===0)fail('División entre cero / Division by zero',l);let t=a.type==='REAL'||b.type==='REAL'||op==='**'?'REAL':'DINT';let z=op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:op==='/'?(t==='REAL'?x/y:Math.trunc(x/y)):op==='MOD'?x%y:x**y;if(!Number.isFinite(z))fail('Resultado inválido / Invalid result',l);return value(z,t)}
+  default:fail('Expresión no admitida / Unsupported expression',e.line)
+ }}
+ function list(xs){for(let s of xs){tick(s.line);switch(s.kind){
+  case 'assign':{let v=ev(s.e);write(s.target,v);record(s.line,'#'+s.target.name+' := '+v.v);break}
+  case 'if':{let taken=false;for(let b of s.branches){let yes=bool(ev(b.c),s.line);record(s.line,'IF → '+String(yes).toUpperCase());if(yes){list(b.body);taken=true;break}}if(!taken)list(s.other);break}
+  case 'case':{let v=num(ev(s.e),s.line);let q=s.cases.find(x=>x.vals.some(([a,b])=>v>=a&&v<=b));record(s.line,'CASE → '+v);list(q?q.body:s.other);break}
+  case 'for':{let a=num(ev(s.start),s.line),b=num(ev(s.end),s.line),c=num(ev(s.step),s.line);if(![a,b,c].every(Number.isInteger)||c===0)fail('FOR: límites enteros y BY distinto de cero / integer bounds and nonzero BY',s.line);for(let i=a;c>0?i<=b:i>=b;i+=c){tick(s.line);write(s.target,value(i,'DINT'));record(s.line,'FOR → '+i);list(s.body)}break}
+  case 'while':while(bool(ev(s.c),s.line)){tick(s.line);record(s.line,'WHILE → TRUE');list(s.body)}break;
+  case 'repeat':do{tick(s.line);record(s.line,'REPEAT');list(s.body)}while(!bool(ev(s.c),s.line));break;
+  case 'call':{let d=ds[s.name];if(!d||d.type!=='TON')fail('Solo instancia TON / Only TON instance: #'+s.name,s.line);if(timerCalled.has(s.name))fail('TON: una llamada por ciclo / one call per scan',s.line);timerCalled.add(s.name);let arg=n=>{let q=s.args.find(x=>x.n===n);if(!q)fail('TON: falta / missing '+n,s.line);return ev(q.e)};let input=bool(arg('IN'),s.line),pt=arg('PT');if(pt.type!=='TIME'||pt.v<0)fail('TON: PT debe ser TIME / must be TIME',s.line);let o=m[s.name];o.ET=input?Math.min(pt.v,o.ET+dt):0;o.Q=input&&o.ET>=pt.v;record(s.line,'TON ET='+o.ET+' ms, Q='+o.Q);break}
+ }}} 
+ for(let [n,d] of Object.entries(ds))if(d.section==='Temp')m[n]=init(d);
+ list(ast);return {memory:m,trace,steps};
+}
+function staticCheck(ast,decls){
+ const ds=getDecls(decls);
+ function checkRef(r,isWrite=false){let d=Object.hasOwn(ds,r.name)?ds[r.name]:null;if(!d)fail('Variable no declarada / Undeclared variable: #'+r.name,r.line);if(isWrite&&(d.section==='Input'||r.prop))fail('Variable de solo lectura / Read-only variable: #'+r.name,r.line);let a=arrayInfo(d.type);if(a&&r.indexes.length!==1)fail('Índice ARRAY requerido / ARRAY index required',r.line);if(!a&&r.indexes.length)fail('Variable no es ARRAY / Variable is not ARRAY',r.line);if(r.prop&&(d.type!=='TON'||!['Q','ET'].includes(r.prop)))fail('Miembro no admitido / Unsupported member',r.line);for(let i of r.indexes)expr(i)}
+ function expr(e){if(!e)return;if(e.kind==='ref')checkRef(e);if(e.kind==='func'){if(!allowedFunctions.has(e.name))fail('Función no admitida / Unsupported function: '+e.name,e.line);for(let x of e.args)expr(x.e)}if(e.kind==='bin'){expr(e.a);expr(e.b)}if(e.kind==='un')expr(e.e)}
+ function list(xs){for(let s of xs){if(s.target)checkRef(s.target,true);for(let k of ['e','c','start','end','step'])expr(s[k]);if(s.branches)for(let b of s.branches){expr(b.c);list(b.body)}if(s.cases)for(let c of s.cases)list(c.body);if(s.other)list(s.other);if(s.body)list(s.body);if(s.kind==='call'){if(ds[s.name]?.type!=='TON')fail('Instancia TON no declarada / TON instance not declared: #'+s.name,s.line);for(let a of s.args)expr(a.e)}}}
+ list(ast);return ast;
+}
+global.SCLEngine={parse:s=>new Parser(s).parse(),staticCheck,createMemory,run,lex,arrayInfo,convert,init,SCLError,copy,normName};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>const D=(name,type,section,initial,opts={})=>({name,type,section,initial,...opts});
+const input=(n,t,v,o={})=>D(n,t,'Input',v,o);
+const output=(n,t,v,o={})=>D(n,t,'Output',v,o);
+const stat=(n,t,v,o={})=>D(n,t,'Static',v,o);
+const temp=(n,t,v,o={})=>D(n,t,'Temp',v,o);
+const test=(title,inputs,expected,scans=1)=>({title,inputs,expected,scans});
+const LESSONS=[
+{id:'fan',unit:'01',es:'Primer programa SCL',en:'First SCL program',tag:'IF / ELSE',plant:'thermal',desc:['Activa un banco de ventiladores cuando la temperatura alcanza 65 °C. Cambia la entrada y observa el resultado de cada ciclo.','Turn on a fan bank when temperature reaches 65 °C. Change the input and observe each scan.'],vars:[input('Temperatura','REAL',55,{min:20,max:120,step:1,unit:'°C'}),output('Ventilador','BOOL',false)],code:`// Refrigeración de transformador / Cooling system
+IF #Temperatura >= 65.0 THEN
+    #Ventilador := TRUE;
+ELSE
+    #Ventilador := FALSE;
+END_IF;`,task:['Escribe un IF que encienda Ventilador a partir de 65 °C y lo apague por debajo.','Write an IF that switches Ventilador on at 65 °C or above, and off below.'],starter:`// TODO: IF ... THEN ... ELSE ... END_IF;
+#Ventilador := FALSE;`,tests:[test('55 °C',{Temperatura:55},{Ventilador:false}),test('65 °C',{Temperatura:65},{Ventilador:true}),test('90 °C',{Temperatura:90},{Ventilador:true})]},
+{id:'motor',unit:'02',es:'Memoria de marcha',en:'Motor latch',tag:'BOOL · AND · OR · NOT',plant:'motor',desc:['Simula pulsador de marcha y orden de paro. Paro = TRUE significa solicitud de detener. La salida mantiene memoria entre ciclos.','Simulate start and stop commands. Paro = TRUE means stop requested. The output retains its value across scans.'],vars:[input('Marcha','BOOL',false),input('Paro','BOOL',false),output('Motor','BOOL',false)],code:`// Auto-retención / Seal-in
+#Motor := (#Marcha OR #Motor) AND NOT #Paro;`,task:['Implementa auto-retención con prioridad de paro y conservación del estado al soltar marcha.','Implement a seal-in latch with stop priority and retained state after releasing start.'],starter:`// TODO: latch
+#Motor := #Marcha;`,tests:[test('Start',{Marcha:true,Paro:false},{Motor:true}),test('Stop priority',{Marcha:true,Paro:true},{Motor:false}),{title:'Seal-in / memoria',sequence:[{inputs:{Marcha:true}},{inputs:{Marcha:false}}],expected:{Motor:true}}]},
+{id:'analog',unit:'03',es:'Escalamiento 0–10 V',en:'0–10 V scaling',tag:'INT · REAL · LIMIT',plant:'analog',desc:['Modelo didáctico de entrada analógica configurada con rango nominal 0…27648. Convierte a 0…10 V y 0…1800 rpm; verifica el formato de datos del canal real.','Training model of an analog input configured for nominal 0…27648. Convert to 0…10 V and 0…1800 rpm; verify the real channel format.'],vars:[input('Raw','INT',13824,{min:0,max:27648,step:128}),output('Voltaje','REAL',0,{unit:'V'}),output('RPM_Ref','REAL',0,{unit:'rpm'}),temp('Ratio','REAL',0)],code:`// Conversión explícita / Explicit conversion
+#Ratio := INT_TO_REAL(#Raw) / 27648.0;
+#Voltaje := LIMIT(MN := 0.0, IN := #Ratio * 10.0, MX := 10.0);
+#RPM_Ref := #Voltaje * 180.0;`,task:['Convierte Raw a voltaje (0…10 V), limita el resultado y calcula 0…1800 rpm.','Convert Raw to voltage (0…10 V), clamp it, and calculate 0…1800 rpm.'],starter:'#Ratio := 0.0;\n#Voltaje := 0.0;\n#RPM_Ref := 0.0;',tests:[test('0%',{Raw:0},{Voltaje:0,RPM_Ref:0}),test('50%',{Raw:13824},{Voltaje:5,RPM_Ref:900}),test('100%',{Raw:27648},{Voltaje:10,RPM_Ref:1800})]},
+{id:'hyst',unit:'04',es:'Histéresis térmica',en:'Thermal hysteresis',tag:'IF · ELSIF',plant:'thermal',desc:['Activa a 65 °C y desactiva a 60 °C. Entre ambos límites conserva la salida.','Turn on at 65 °C and turn off at 60 °C. Between these limits keep the output unchanged.'],vars:[input('Temperatura','REAL',62,{min:20,max:120,unit:'°C'}),output('Ventilador','BOOL',false)],code:`IF #Temperatura >= 65.0 THEN
+    #Ventilador := TRUE;
+ELSIF #Temperatura <= 60.0 THEN
+    #Ventilador := FALSE;
+END_IF;`,task:['Usa IF / ELSIF para activar a 65 °C y desactivar a 60 °C, manteniendo memoria en la banda.','Use IF / ELSIF to switch on at 65 °C and off at 60 °C, retaining state inside the band.'],starter:'#Ventilador := FALSE;',tests:[test('Hot',{Temperatura:70},{Ventilador:true}),test('Cold',{Temperatura:59},{Ventilador:false}),{title:'Hysteresis / histéresis',sequence:[{inputs:{Temperatura:70}},{inputs:{Temperatura:62}}],expected:{Ventilador:true}}]},
+{id:'mode',unit:'05',es:'Selector de modo',en:'Mode selector',tag:'CASE',plant:'motor',desc:['Modo 0: paro, modo 1: manual, modo 2: automático. Los restantes fuerzan salida falsa.','Mode 0: stop; mode 1: manual; mode 2: automatic. Other values force output false.'],vars:[input('Modo','INT',1,{min:0,max:4}),input('OrdenManual','BOOL',true),input('OrdenAuto','BOOL',false),output('Motor','BOOL',false)],code:`CASE #Modo OF
+    0: #Motor := FALSE;
+    1: #Motor := #OrdenManual;
+    2: #Motor := #OrdenAuto;
+    ELSE
+        #Motor := FALSE;
+END_CASE;`,task:['Selecciona la orden correcta para cada modo usando CASE. Cualquier modo no válido debe parar.','Use CASE to select the command per mode. Any invalid mode must stop.'],starter:'#Motor := FALSE;',tests:[test('Manual',{Modo:1,OrdenManual:true},{Motor:true}),test('Auto',{Modo:2,OrdenAuto:true},{Motor:true}),test('Invalid',{Modo:3,OrdenManual:true,OrdenAuto:true},{Motor:false})]},
+{id:'array',unit:'06',es:'Bucles y promedios',en:'Loops and averages',tag:'FOR · ARRAY',plant:'data',desc:['Calcula la media de cuatro mediciones de un arreglo REAL. El índice y acumulador son temporales. WHILE y REPEAT también están disponibles; limita tus bucles.','Average four REAL readings. The index and accumulator are temporary. WHILE and REPEAT are also supported; bound your loops.'],vars:[input('Muestras','ARRAY[0..3] OF REAL',[20,24,28,32],{unit:'°C'}),temp('i','INT',0),temp('Suma','REAL',0),output('Promedio','REAL',0,{unit:'°C'})],code:`#Suma := 0.0;
+FOR #i := 0 TO 3 DO
+    #Suma := #Suma + #Muestras[#i];
+END_FOR;
+#Promedio := #Suma / 4.0;`,task:['Recorre el arreglo de cuatro datos con FOR y calcula el promedio.','Traverse the four-element array using FOR and calculate the average.'],starter:'#Suma := 0.0;\n#Promedio := 0.0;',tests:[test('20,24,28,32',{Muestras:[20,24,28,32]},{Promedio:26}),test('5,5,5,5',{Muestras:[5,5,5,5]},{Promedio:5}),test('1,2,3,4',{Muestras:[1,2,3,4]},{Promedio:2.5})]},
+{id:'timer',unit:'07',es:'Arranque temporizado',en:'Delayed start',tag:'TON · TIME',plant:'motor',desc:['Instancia TON didáctica llamada una vez por ciclo; PT = 2 s. Simulación a 100 ms por ciclo, no tiempo real de CPU. En TIA crea la instancia IEC apropiada.','Training TON instance called once per scan; PT = 2 s. Simulated 100 ms scans, not CPU wall time. Create the appropriate IEC instance in TIA.'],vars:[input('Orden','BOOL',false),stat('T1','TON',null),output('Motor','BOOL',false)],code:`#T1(IN := #Orden, PT := T#2s);
+#Motor := #T1.Q;`,task:['Activa Motor solo después de que Orden permanezca activa durante 2 s. Usa T1 y su salida Q.','Turn Motor on only after Orden remains on for 2 s. Use T1 and its Q output.'],starter:'#Motor := FALSE;',tests:[test('0.1 s',{Orden:true},{Motor:false}),test('2 s',{Orden:true},{Motor:true},20),{title:'Reset TON',sequence:[{inputs:{Orden:true},scans:20},{inputs:{Orden:false}}],expected:{Motor:false}}]},
+{id:'counter',unit:'08',es:'Contador con flanco en FB',en:'Edge counter in FB',tag:'Static · FB · flanco',plant:'data',desc:['La variable Anterior conserva el estado en memoria estática de un FB. El incremento sucede solo en el flanco ascendente; Reset tiene prioridad.','Anterior retains state as FB static memory. Increment only on the rising edge; Reset has priority.'],vars:[input('Pulso','BOOL',false),input('Reset','BOOL',false),stat('Anterior','BOOL',false),output('Cuenta','DINT',0)],code:`IF #Reset THEN
+    #Cuenta := 0;
+ELSIF #Pulso AND NOT #Anterior THEN
+    #Cuenta := #Cuenta + 1;
+END_IF;
+#Anterior := #Pulso;`,task:['Implementa un contador por flanco. Mantener Pulso no debe contar varias veces, Reset borra Cuenta.','Implement an edge counter. Holding Pulso must not count multiple times; Reset clears Cuenta.'],starter:'#Cuenta := 0;',tests:[test('One edge',{Pulso:true},{Cuenta:1},5),{title:'2 edges',sequence:[{inputs:{Pulso:true}},{inputs:{Pulso:false}},{inputs:{Pulso:true}}],expected:{Cuenta:2}},{title:'Reset',sequence:[{inputs:{Pulso:true}},{inputs:{Reset:true}}],expected:{Cuenta:0}}]},
+{id:'rtd',unit:'09',es:'Normalización 4–20 mA',en:'4–20 mA normalization',tag:'NORM_X · SCALE_X',plant:'analog',desc:['Ejemplo de canal con 4–20 mA configurado como rango 0…27648 para 4…20 mA. Escala el transmisor a 20…120 °C. No confundir con canal 0–20 mA.','Example with a channel configured so 4…20 mA maps to 0…27648. Scale a transmitter to 20…120 °C. Do not confuse with a 0–20 mA channel.'],vars:[input('Raw','INT',13824,{min:0,max:27648,step:128}),temp('Norm','REAL',0),output('Temperatura','REAL',0,{unit:'°C'})],code:`#Norm := NORM_X(MIN := 0, VALUE := #Raw, MAX := 27648);
+#Temperatura := SCALE_X(MIN := 20.0, VALUE := #Norm, MAX := 120.0);`,task:['Usa NORM_X y SCALE_X para convertir Raw a 20…120 °C.','Use NORM_X and SCALE_X to convert Raw to 20…120 °C.'],starter:'#Norm := 0.0;\n#Temperatura := 20.0;',tests:[test('4 mA',{Raw:0},{Temperatura:20}),test('12 mA',{Raw:13824},{Temperatura:70}),test('20 mA',{Raw:27648},{Temperatura:120})]},
+{id:'tank',unit:'10',es:'Alternancia de bombas',en:'Pump alternation',tag:'FB · DB · memoria',plant:'tank',desc:['Alterna la bomba seleccionada tras cada ciclo de llenado. En TIA las variables estáticas deben estar en un FB/DB de instancia. UDT puede agrupar señales, pero esta edición simula variables planas.','Alternate the selected pump after each fill request ends. In TIA, static variables belong in an FB/instance DB. UDT can group signals; this edition simulates flat variables.'],vars:[input('Llenar','BOOL',false),stat('Anterior','BOOL',false),stat('Alternar','BOOL',false),output('Bomba1','BOOL',false),output('Bomba2','BOOL',false)],code:`IF NOT #Llenar AND #Anterior THEN
+    #Alternar := NOT #Alternar;
+END_IF;
+#Bomba1 := #Llenar AND NOT #Alternar;
+#Bomba2 := #Llenar AND #Alternar;
+#Anterior := #Llenar;`,task:['Alterna Bomba1/Bomba2 al finalizar cada solicitud, sin activar ambas simultáneamente.','Alternate Bomba1/Bomba2 when each request ends; never activate both at once.'],starter:'#Bomba1 := #Llenar;\n#Bomba2 := FALSE;',tests:[test('Cycle 1',{Llenar:true},{Bomba1:true,Bomba2:false}),{title:'Cycle 2',sequence:[{inputs:{Llenar:true}},{inputs:{Llenar:false}},{inputs:{Llenar:true}}],expected:{Bomba1:false,Bomba2:true}},test('Off',{Llenar:false},{Bomba1:false,Bomba2:false})]},
+{id:'encoder',unit:'11',es:'Encoder y MICROMASTER 440',en:'Encoder and MICROMASTER 440',tag:'RPM · HSC · Diagnóstico',plant:'drive',desc:['Modelo de supervisión de solo simulación. Calcula RPM de frecuencia de pulsos y PPR; detecta diferencia superior a 150 rpm si marcha está habilitada. No es un algoritmo de seguridad. PPR depende del modo de conteo.','Simulation-only monitoring model. Calculate RPM from pulse frequency and counts per revolution; flag more than 150 rpm deviation when running. Not a safety algorithm. PPR depends on counting mode.'],vars:[input('Marcha','BOOL',true),input('RPM_Solicitados','REAL',1200,{min:0,max:1800,step:50,unit:'rpm'}),input('Encoder_Hz','REAL',12000,{min:0,max:18000,step:500,unit:'Hz'}),input('PPR','REAL',600,{min:1,max:2048,step:1}),output('RPM_Real','REAL',0,{unit:'rpm'}),output('Alarma','BOOL',false)],code:`IF #PPR > 0.0 THEN
+    #RPM_Real := #Encoder_Hz * 60.0 / #PPR;
+    #Alarma := #Marcha AND (ABS(#RPM_Solicitados - #RPM_Real) > 150.0);
+ELSE
+    #RPM_Real := 0.0;
+    #Alarma := TRUE;
+END_IF;`,task:['Calcula RPM y detecta desviación >150 rpm con Marcha. Evita división por cero si PPR no es válido.','Calculate RPM and detect >150 rpm deviation while Marcha is active. Avoid division by zero for invalid PPR.'],starter:'#RPM_Real := 0.0;\n#Alarma := FALSE;',tests:[test('Normal',{Encoder_Hz:12000,PPR:600,RPM_Solicitados:1200,Marcha:true},{RPM_Real:1200,Alarma:false}),test('Encoder failure',{Encoder_Hz:0,PPR:600,Marcha:true},{RPM_Real:0,Alarma:true}),test('Invalid PPR',{PPR:0},{RPM_Real:0,Alarma:true})]},
+{id:'diag',unit:'12',es:'Diagnóstico industrial',en:'Industrial diagnostics',tag:'IF · alarmas · HMI',plant:'thermal',desc:['Modelo de transmisor a 4–20 mA ya convertido a temperatura. Valida calidad antes del control y genera una alarma separada para HMI.','Model of a 4–20 mA transmitter already converted to temperature. Validate quality before control and generate a separate HMI alarm.'],vars:[input('Valido','BOOL',true),input('Temperatura','REAL',55,{min:20,max:120,unit:'°C'}),output('Ventilador','BOOL',false),output('Alarma','BOOL',false)],code:`#Alarma := NOT #Valido;
+IF #Valido THEN
+    #Ventilador := (#Temperatura >= 65.0);
+ELSE
+    #Ventilador := FALSE;
+END_IF;`,task:['Activa alarma si Valido es falso. Permite ventilación a 65 °C solamente con dato válido. Es una política del ejercicio, no de una instalación real.','Set alarm if Valido is false. Enable cooling at 65 °C only for valid data. This is an exercise policy, not a real plant policy.'],starter:'#Alarma := FALSE;\n#Ventilador := FALSE;',tests:[test('Valid high',{Valido:true,Temperatura:70},{Ventilador:true,Alarma:false}),test('Valid low',{Valido:true,Temperatura:50},{Ventilador:false,Alarma:false}),test('Invalid',{Valido:false,Temperatura:90},{Ventilador:false,Alarma:true})]}
+];
+</script><script>"use strict";
+const E=SCLEngine,$=id=>document.getElementById(id),clone=E.copy;
+let lang='es',page='studio',lesson=LESSONS[0],vars=[],memory={},cycle=0,ast=null,session=null,trace=[],tracePos=-1,running=null,errorLine=0,currentLine=0,inPractice=false,stepResult=null,stepIndex=0,lastSteps=0,hasEdit=false,tankLevel=35,completed={},custom=false,lad=[];
+const tr=(es,en)=>lang==='es'?es:en;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numfmt=n=>typeof n==='number'?Number(n.toFixed(3)).toString():String(n);
+const translate=()=>{document.documentElement.lang=lang;document.querySelectorAll('[data-es][data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('lang').textContent=lang==='es'?'EN':'ES'};
+function storageGet(k,defaultValue){try{return JSON.parse(localStorage.getItem(k))??defaultValue}catch{return defaultValue}}
+function storageSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+completed=storageGet('plcpedia_scl_progress_v16',{});
+lang=storageGet('plcpedia_scl_lang','es')==='en'?'en':'es';
+function highlight(){
+ const code=$('code').value;
+ const pat=/(\/\/[^\n]*|\(\*[\s\S]*?\*\)|#[a-zA-Z_]\w*|\b(?:IF|THEN|ELSE|ELSIF|END_IF|CASE|OF|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|AND|OR|NOT|XOR|MOD)\b|\b(?:TRUE|FALSE|T#\d+(?:MS|S|M|H))\b|\b\d+(?:\.\d+)?\b|\b(?:ABS|MIN|MAX|LIMIT|SQRT|SQR|ROUND|TRUNC|INT_TO_REAL|DINT_TO_REAL|REAL_TO_INT|REAL_TO_DINT|NORM_X|SCALE_X)\b)/gi;
+ let html='',last=0;for(let m of code.matchAll(pat)){html+=esc(code.slice(last,m.index));let v=m[0],k=v.startsWith('//')||v.startsWith('(*')?'comment':v.startsWith('#')?'var':/^(TRUE|FALSE|T#|\d)/i.test(v)?'literal':/^(ABS|MIN|MAX|LIMIT|SQRT|SQR|ROUND|TRUNC|INT_TO_REAL|DINT_TO_REAL|REAL_TO_INT|REAL_TO_DINT|NORM_X|SCALE_X)$/i.test(v)?'fn':'kw';html+=v.split('\n').map(x=>'<span class="'+k+'">'+esc(x)+'</span>').join('\n');last=m.index+v.length}html+=esc(code.slice(last));
+ let lines=html.split('\n');$('highlight').innerHTML=lines.map((l,i)=>'<span class="code-row '+(i+1===errorLine?'error':i+1===currentLine?'current':'')+'">'+(l||' ')+'</span>').join('\n');$('gutter').textContent=lines.map((_,i)=>i+1).join('\n');revealExecutionLine();syncScroll()
+}
+function syncScroll(){let c=$('code');$('highlight').scrollTop=c.scrollTop;$('highlight').scrollLeft=c.scrollLeft;$('gutter').scrollTop=c.scrollTop}
+function cursor(){let c=$('code'),a=c.value.slice(0,c.selectionStart).split('\n');$('location').textContent='Ln '+a.length+', Col '+(a.at(-1).length+1)}
+function diag(msg,kind=''){let x=$('diagnostic');x.textContent=msg;x.className='diag '+kind;updateProjectionSummary()}
+function stateStatus(){let b=$('runStatus');b.className='chip '+(running?'green':errorLine?'red':'');b.innerHTML='<i class="dot"></i>'+(running?'RUN virtual':errorLine?tr('Error virtual','Virtual error'):'STOP virtual');$('run').disabled=!!running;$('scan').disabled=!!running;$('step').disabled=!!running;$('step').textContent=stepResult?tr('↳ Siguiente','↳ Next'):tr('↳ Paso','↳ Step');$('stop').disabled=!running&&!stepResult;updateProjectionSummary();}
+function stopRun(){if(running){clearInterval(running);running=null}stateStatus()}
+function cancelStep(){stepResult=null;stepIndex=0;tracePos=-1;currentLine=0;stateStatus()}
+function resetMemory(keepInputs=false){stopRun();cancelStep();let old=memory;memory=E.createMemory(vars);if(keepInputs)for(let v of vars)if(v.section==='Input'&&Object.hasOwn(old,E.normName(v.name)))memory[E.normName(v.name)]=clone(old[E.normName(v.name)]);cycle=0;lastSteps=0;trace=[];errorLine=0;tankLevel=35;stateStatus();renderVars();renderPlant();renderTrace();highlight()}
+function clearTests(){$('testResults').innerHTML=''}
+function showPage(p){page=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let titles={studio:[tr('Estudio de programación SCL','SCL programming studio'),tr('Aprendizaje visual y ejecución de lógica para el S7-1214C.','Visual learning and execution of S7-1214C logic.')],course:[tr('Curso de SCL','SCL course'),tr('De la primera instrucción al diagnóstico industrial.','From the first statement to industrial diagnostics.')],practice:[tr('Prácticas evaluadas','Graded exercises'),tr('Comprueba tu lógica con casos de prueba.','Check your logic using test cases.')],lad:[tr('Conversor LAD a SCL','LAD to SCL converter'),tr('Transforma lógica de contactos en expresiones booleanas.','Transform contact logic into Boolean expressions.')],help:[tr('Guía de uso y referencia','User guide and reference'),tr('Alcance del intérprete y traslado a TIA Portal V17.','Interpreter scope and transfer to TIA Portal V17.')]};$('pageTitle').textContent=titles[p][0];$('pageSubtitle').textContent=titles[p][1];if(p==='lad')renderLad();if(p!=='studio'&&projection)menuOpen=true;updateTeaching();window.scrollTo({top:0,behavior:'instant'})}
+function renderLessons(){
+ $('progress').textContent=Object.values(completed).filter(x=>x===100).length+'/12';
+ $('lessonList').innerHTML=LESSONS.map(l=>'<button class="lesson-btn '+(l.id===lesson.id&&!custom?'active':'')+'" data-id="'+l.id+'"><strong>'+l.unit+'</strong><span>'+esc(l[lang])+'</span>'+(completed[l.id]===100?'<span class="tick">✓</span>':'')+'</button>').join('');
+ $('lessonSelect').innerHTML=(custom?'<option value="custom">'+tr('Proyecto propio','Custom project')+'</option>':'')+LESSONS.map(l=>'<option value="'+l.id+'" '+(l.id===lesson.id&&!custom?'selected':'')+'>'+l.unit+' · '+esc(l[lang])+'</option>').join('');
+ $('projectionLesson').innerHTML=$('lessonSelect').innerHTML;$('projectionLesson').value=$('lessonSelect').value;
+ $('lessonList').querySelectorAll('button').forEach(b=>b.onclick=()=>loadLesson(b.dataset.id));
+ for(let mode of ['course','practice']){
+ $(mode+'Grid').innerHTML=LESSONS.map(l=>'<article class="course-card"><span class="num">'+tr('UNIDAD','UNIT')+' '+l.unit+' · '+esc(l.tag)+'</span><h3>'+esc(l[lang])+'</h3><p>'+esc((mode==='course'?l.desc:l.task)[lang==='es'?0:1])+'</p><div class="buttons"><button class="'+(mode==='practice'?'primary':'teal')+'" data-id="'+l.id+'">'+(mode==='course'?tr('Abrir ejemplo','Open example'):tr('Resolver práctica','Start exercise'))+'</button>'+(mode==='practice'?'<span class="chip '+(completed[l.id]===100?'green':'')+'">'+(completed[l.id]??0)+'/100</span>':'')+'</div></article>').join('');
+ $(mode+'Grid').querySelectorAll('button').forEach(b=>b.onclick=()=>loadLesson(b.dataset.id,mode==='practice'));
+ }
+}
+function renderLesson(){
+ $('topic').textContent=custom?tr('PROYECTO PERSONAL','CUSTOM PROJECT'):tr('UNIDAD ','UNIT ')+lesson.unit+' · '+lesson.tag;
+ $('lessonTitle').textContent=custom?tr('Editor libre','Free editor'):lesson[lang];
+ $('lessonDescription').textContent=custom?tr('Define variables y programa tu bloque SCL.','Define variables and write your SCL block.'):lesson.desc[lang==='es'?0:1];
+ let bar=$('exerciseBar');bar.classList.toggle('show',inPractice);bar.innerHTML=inPractice?'<b>'+tr('Reto de implementación','Implementation challenge')+'</b><p style="margin:5px 0 8px">'+esc(lesson.task[lang==='es'?0:1])+'</p><button class="primary" id="grade">'+tr('Evaluar · 100 puntos','Grade · 100 points')+'</button>':'';
+ if(inPractice)$('grade').onclick=grade;
+ $('tutor').textContent=tr('Pulsa Explicar código para identificar las estructuras presentes.','Press Explain code to identify the structures in your program.');
+ renderLessons()
+}
+function loadLesson(id,practice=false){$('suggestions').replaceChildren();
+ if(id==='custom')return;let l=LESSONS.find(x=>x.id===id);if(!l)return;if(hasEdit&&!confirm(tr('¿Cambiar de ejemplo? Los cambios no guardados se perderán.','Change example? Unsaved changes will be lost.')))return;
+ lesson=l;custom=false;inPractice=practice;vars=clone(l.vars);$('code').value=practice?l.starter:l.code;ast=null;hasEdit=false;clearTests();renderLesson();resetMemory();diag(tr('Listo. Verifica o ejecuta un ciclo.','Ready. Check or execute a scan.'));showPage('studio')
+}
+function compile(quiet=false){$('suggestions').replaceChildren();
+ errorLine=0;try{ast=E.staticCheck(E.parse($('code').value),vars);if(!quiet)diag(tr('Verificación sintáctica correcta. Los tipos/rangos se comprueban durante ejecución.','Syntax check passed. Types and ranges are checked at runtime.'),'ok');$('editorStatus').textContent='SCL · '+tr('Verificado','Checked');highlight();stateStatus();return true}catch(e){ast=null;errorLine=e.line||1;diag(tr('Línea ','Line ')+errorLine+': '+e.message,'err');$('editorStatus').textContent='SCL · '+tr('Error','Error');highlight();stateStatus();return false}}
+function failRun(e){stopRun();cancelStep();errorLine=e.line||1;diag(tr('Ciclo cancelado. Memoria sin cambios. Línea ','Scan aborted. Memory unchanged. Line ')+errorLine+': '+e.message,'err');highlight();renderVars();renderTrace();renderPlant();stateStatus()}
+function commit(r){memory=r.memory;cycle++;lastSteps=r.steps;trace=r.trace;tracePos=trace.length-1;currentLine=trace.at(-1)?.line||0;errorLine=0;if(lesson.plant==='tank')tankLevel=Math.max(0,Math.min(100,tankLevel+((memory.BOMBA1||memory.BOMBA2)?2:-.5)));renderOutputs();renderPlant();renderTrace();highlight();diag(tr('Ciclo '+cycle+' completado · salidas actualizadas','Scan '+cycle+' completed · outputs updated'),'ok');stateStatus()}
+function doScan(){if(stepResult)cancelStep();if(!ast&&!compile(true))return false;try{commit(E.run(ast,vars,memory,{dt:100}));return true}catch(e){failRun(e);return false}}
+function doStep(){
+ if(!stepResult){if(!ast&&!compile(true))return;try{stepResult=E.run(ast,vars,memory,{dt:100});trace=stepResult.trace;stepIndex=0;lastSteps=stepResult.steps}catch(e){failRun(e);return}}
+ if(stepIndex<trace.length){let t=trace[stepIndex];tracePos=stepIndex++;currentLine=t.line;renderOutputs(t.values);renderTrace();highlight();diag(tr('Vista previa: línea '+t.line+' · '+t.desc+' · confirma con el siguiente paso al finalizar.','Preview: line '+t.line+' · '+t.desc+' · commit with next step when finished.'),'ok');stateStatus()}
+ else{let r=stepResult;stepResult=null;commit(r);stateStatus()}
+}
+function runToggle(){if(running)return;if(stepResult)cancelStep();if(!ast&&!compile(true))return;if(!doScan())return;running=setInterval(doScan,300);stateStatus()}
+function updateInput(name,value,index=null){
+ if(stepResult){cancelStep();renderOutputs();renderTrace();highlight()}let n=E.normName(name),d=vars.find(v=>E.normName(v.name)===n);try{let a=E.arrayInfo(d.type);let val=E.convert(value,a?a.base:d.type,1);if(index!==null)memory[n][index]=val;else memory[n]=val;renderPlant();diag(tr('Entrada modificada. Ejecuta un ciclo para actualizar salidas.','Input changed. Run a scan to update outputs.'));}catch(e){diag(e.message,'err');renderVars()}
+}
+function format(v,d={}){if(typeof v==='boolean')return v?'TRUE':'FALSE';if(Array.isArray(v))return '['+v.map(numfmt).join(', ')+']';if(v&&typeof v==='object')return 'Q='+String(v.Q).toUpperCase()+' · ET='+v.ET+' ms';return numfmt(v)+(d.unit?' '+d.unit:'')}
+function renderVars(){
+ $('variables').innerHTML=vars.map((d,i)=>{let n=E.normName(d.name),v=memory[n],a=E.arrayInfo(d.type),s=d.section,scope=({Input:tr('Entrada','Input'),Output:tr('Salida','Output'),Static:tr('Static','Static'),Temp:tr('Temp','Temp')})[s]||s;
+ let cell;if(s==='Input'&&d.type!=='TON'){if(a){cell=v.map((x,j)=>a.base==='BOOL'?'<button class="toggle '+(x?'on':'')+'" data-i="'+i+'" data-j="'+j+'">'+(x?'TRUE':'FALSE')+'</button>':'<input aria-label="'+esc(d.name)+' '+j+'" class="varinput arrayinput" type="number" step="any" data-i="'+i+'" data-j="'+j+'" value="'+esc(x)+'">').join(' ')}else if(d.type==='BOOL')cell='<button class="toggle '+(v?'on':'')+'" data-i="'+i+'">'+(v?'TRUE':'FALSE')+'</button>';else cell='<input aria-label="'+esc(d.name)+'" class="varinput" type="number" '+(d.min!==undefined?'min="'+d.min+'" ':'')+(d.max!==undefined?'max="'+d.max+'" ':'')+'step="'+(d.type==='REAL'?'any':'1')+'" data-i="'+i+'" value="'+esc(v)+'">'+(d.unit?' <span class="type">'+esc(d.unit)+'</span>':'')}
+ else cell='<span class="val" data-val="'+i+'">'+esc(format(v,d))+'</span>';
+ return '<tr><td><code>#'+esc(d.name)+'</code><span class="type">'+esc(d.type)+'</span></td><td><span class="scope '+esc(s)+'">'+esc(scope)+'</span></td><td>'+cell+'</td></tr>'}).join('');
+ $('variables').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{let d=vars[+b.dataset.i],n=E.normName(d.name),i=b.dataset.j===undefined?null:+b.dataset.j,old=i===null?memory[n]:memory[n][i];updateInput(d.name,!old,i);b.textContent=!old?'TRUE':'FALSE';b.classList.toggle('on',!old)});
+ $('variables').querySelectorAll('input[data-i]').forEach(b=>b.onchange=()=>{if(b.value===''){renderVars();return}let d=vars[+b.dataset.i],j=b.dataset.j===undefined?null:+b.dataset.j;updateInput(d.name,Number(b.value),j)});
+}
+function renderOutputs(mem=memory){$('variables').querySelectorAll('[data-val]').forEach(x=>{let d=vars[+x.dataset.val];x.textContent=format(mem[E.normName(d.name)],d)})}
+function renderTrace(){
+ $('cycleCount').textContent=cycle;$('virtualTime').textContent=(cycle*.1).toFixed(1)+' s';$('stepCount').textContent=lastSteps;$('phase').textContent=stepResult?tr('Paso a paso','Stepping'):running?'RUN':tr('Listo','Ready');$('traceList').innerHTML=trace.length?trace.slice(Math.max(0,trace.length-70)).map((t,i)=>'<div class="trace-item '+(i+Math.max(0,trace.length-70)===tracePos?'current':'')+'"><span>L'+t.line+'</span>'+esc(t.desc)+'</div>').join(''):'<p class="hint">'+tr('Ejecuta un ciclo para ver la traza de instrucciones.','Run a scan to see the instruction trace.')+'</p>';let r=$('traceList').querySelector('.current');if(r)$('traceList').scrollTop=r.offsetTop-$('traceList').offsetTop-20;updateProjectionSummary()
+}
+const metric=(label,v,cls='')=>'<div class="metric"><span>'+esc(label)+'</span><b class="'+cls+'">'+esc(v)+'</b></div>';
+const motor=(on,label='Motor')=>'<div class="equipment"><div class="motor-body '+(on?'on':'')+'"></div><label>'+esc(label)+'</label></div>';
+function renderPlant(){
+ let v=n=>memory[n], on=n=>v(n)===true, html='',metrics='',p=lesson.plant;
+ if(p==='thermal'){let active=on('VENTILADOR');html='<div class="machine"><div class="equipment"><div class="transformer">'+Array(6).fill('<i></i>').join('')+'</div><label>'+tr('Transformador','Transformer')+'</label></div><div class="wire '+(active?'on':'')+'"></div><div class="equipment"><div class="fan '+(active?'on':'')+'"><div class="rotor"><i></i><i></i><i></i><i></i></div></div><label>'+tr('Ventilador','Fan')+'</label></div></div>';metrics=metric(tr('Temperatura','Temperature'),format(v('TEMPERATURA')??0,{unit:'°C'}))+metric(tr('Ventilador','Fan'),active?'ON':'OFF',active?'ok':'');if('ALARMA' in memory)metrics+=metric(tr('Alarma','Alarm'),on('ALARMA')?'ON':'OFF',on('ALARMA')?'bad':'ok')}
+ else if(p==='motor'){let active=on('MOTOR');html='<div class="machine"><div class="drive">CPU<div>'+(active?'RUN':'STOP')+'</div><small>S7-1200</small></div><div class="wire '+(active?'on':'')+'"></div>'+motor(active)+'</div>';metrics=metric('Motor',active?'ON':'OFF',active?'ok':'')+metric(tr('Ciclo','Scan'),cycle);if(v('T1'))metrics+=metric('TON · ET',v('T1').ET+' ms')}
+ else if(p==='drive'){let active=on('MARCHA'),alarm=on('ALARMA');html='<div class="machine"><div class="drive">MM440<div>'+numfmt(v('RPM_SOLICITADOS')??0)+'</div><small>rpm ref.</small></div><div class="wire '+(active?'on':'')+'"></div>'+motor((v('RPM_REAL')??0)>0,tr('Motor + encoder','Motor + encoder'))+'</div>';metrics=metric('RPM ref.',numfmt(v('RPM_SOLICITADOS')??0))+metric('RPM real',numfmt(v('RPM_REAL')??0))+metric('Encoder',numfmt(v('ENCODER_HZ')??0)+' Hz')+metric(tr('Alarma','Alarm'),alarm?'ON':'OFF',alarm?'bad':'ok')}
+ else if(p==='tank'){html='<div class="machine"><div class="pumps"><div class="pump '+(on('BOMBA1')?'on':'')+'">P1 '+(on('BOMBA1')?'ON':'OFF')+'</div><div class="pump '+(on('BOMBA2')?'on':'')+'">P2 '+(on('BOMBA2')?'ON':'OFF')+'</div></div><div class="wire '+(on('BOMBA1')||on('BOMBA2')?'on':'')+'"></div><div class="tank"><div class="water" style="height:'+tankLevel+'%"></div></div></div>';metrics=metric(tr('Nivel ilustrativo','Illustrative level'),numfmt(tankLevel)+'%')+metric(tr('Bomba activa','Active pump'),on('BOMBA1')?'P1':on('BOMBA2')?'P2':'—','ok')}
+ else if(p==='analog'){let raw=v('RAW')??0,pct=Math.max(0,Math.min(100,raw/27648*100));html='<div style="padding:24px 0"><span style="font-size:12px;color:#b2c9d8">RAW · 0 … 27648</span><div class="analog-bar"><i style="width:'+pct+'%"></i></div><b style="font:25px var(--mono)">'+numfmt(raw)+'</b><span style="float:right;color:#7be2d7">'+numfmt(pct)+'%</span></div>';metrics=vars.filter(d=>d.section==='Output').map(d=>metric(d.name,format(v(E.normName(d.name)),d))).join('')}
+ else{let data=v('MUESTRAS')||[];if(data.length){let max=Math.max(1,...data.map(Math.abs));html='<div class="data-bars">'+data.map(n=>'<span style="height:'+Math.max(2,Math.abs(n)/max*75)+'px"><small>'+esc(numfmt(n))+'</small></span>').join('')+'</div>'}else html='<div class="machine"><strong style="font:36px var(--mono);color:#75ead7">'+numfmt(v('CUENTA')??cycle)+'</strong></div>';metrics=vars.filter(d=>d.section==='Output').map(d=>metric(d.name,format(v(E.normName(d.name)),d))).join('')}
+ $('plant').innerHTML='<div class="plant-header"><strong>'+tr('GEMELO DE ENSEÑANZA','TRAINING TWIN')+'</strong><span>'+tr('LOCAL','LOCAL')+'</span></div>'+html+'<div class="plant-metrics">'+metrics+'</div>'+(p==='drive'&&Object.hasOwn(memory,'ENCODER_HZ')?'<button class="plant-btn" id="fault">'+tr('Simular pérdida de encoder','Simulate encoder loss')+'</button>':'');
+ if($('fault'))$('fault').onclick=()=>{updateInput('Encoder_Hz',0);renderVars();doScan()}
+}
+function grade(){
+ stopRun();cancelStep();if(!inPractice)return;if(!compile(true))return;let arr=[];for(let t of lesson.tests){let m=E.createMemory(vars),pass=true,why='';try{let seq=t.sequence||[{inputs:t.inputs,scans:t.scans}];for(let step of seq){for(let [k,val] of Object.entries(step.inputs||{})){if(!vars.some(d=>E.normName(d.name)===E.normName(k)&&d.section==='Input'))throw Error('Missing input '+k);m[E.normName(k)]=clone(val)}for(let i=0;i<(step.scans||1);i++)m=E.run(ast,vars,m,{dt:100}).memory}for(let[k,val]of Object.entries(t.expected)){let a=m[E.normName(k)],eq=typeof val==='number'?typeof a==='number'&&Math.abs(a-val)<.01:a===val;if(!eq){pass=false;why+='#'+k+': '+format(a)+' ≠ '+format(val)+'; '}}}catch(e){pass=false;why=e.message}arr.push({title:t.title,pass,why})}
+ let score=Math.round(arr.filter(t=>t.pass).length/arr.length*100);completed[lesson.id]=score;storageSet('plcpedia_scl_progress_v16',completed);renderLessons();$('testResults').innerHTML='<h3 style="margin:0 0 8px">'+tr('Resultado','Result')+': '+score+'/100</h3>'+arr.map(t=>'<div class="testrow"><span>'+esc(t.title)+(t.why?'<small class="hint" style="display:block">'+esc(t.why)+'</small>':'')+'</span><span class="'+(t.pass?'pass':'fail')+'">'+(t.pass?'PASS':'FAIL')+'</span></div>').join('');diag(tr('Pruebas ejecutadas en memoria aislada; proceso actual intacto.','Tests executed in isolated memory; current process unchanged.'),score===100?'ok':'')
+}
+function tutor(){
+ let c=$('code').value.toUpperCase(),parts=[];if(c.includes('IF '))parts.push(tr('IF decide una rama según una condición BOOL. ELSIF prueba una condición adicional; ELSE es la alternativa.','IF selects a branch using a BOOL condition. ELSIF checks another condition; ELSE is the fallback.'));if(c.includes('CASE '))parts.push(tr('CASE selecciona una rama según el valor del selector.','CASE chooses a branch according to the selector value.'));if(/\b(FOR|WHILE|REPEAT)\b/.test(c))parts.push(tr('El bucle se ejecuta dentro del mismo ciclo. Evita ciclos infinitos; el intérprete limita pasos.','The loop executes inside the same scan. Avoid infinite loops; the interpreter limits steps.'));if(c.includes(':='))parts.push(tr(':= asigna un valor. = compara dos valores.',' := assigns a value. = compares two values.'));if(c.includes('PT :='))parts.push(tr('TON acumula tiempo solo si IN es TRUE. ET y Q permiten observar el tiempo y la salida.','TON accumulates time only when IN is TRUE. Observe ET and Q.'));if(c.includes('NORM_X'))parts.push(tr('NORM_X transforma el rango de entrada a un valor normalizado; SCALE_X lo convierte a unidades físicas.','NORM_X maps the input range into a normalized value; SCALE_X converts it to engineering units.'));if(!parts.length)parts.push(tr('Escribe una asignación o una estructura de control para ver sus pistas.','Write an assignment or control structure to see hints.'));$('tutor').innerHTML=parts.map(p=>'<p>'+esc(p)+'</p>').join('')
+}
+function openDecl(){
+ stopRun();cancelStep();$('declRows').innerHTML='';for(let d of vars)addDecl(d);$('declError').textContent='';$('declModal').showModal()
+}
+function addDecl(d={name:'NuevaVariable',type:'BOOL',section:'Static',initial:false}){let row=document.createElement('div');row.className='decl-row';row.innerHTML='<input aria-label="Name" class="dn" value="'+esc(d.name)+'"><input aria-label="Type" class="dt" value="'+esc(d.type)+'"><select aria-label="Section" class="ds">'+['Input','Output','Static','Temp'].map(s=>'<option '+(s===d.section?'selected':'')+'>'+s+'</option>').join('')+'</select><input aria-label="Initial" class="di" value="'+esc(JSON.stringify(d.initial))+'"><button class="danger">×</button>';row.querySelector('button').onclick=()=>row.remove();$('declRows').append(row)}
+function applyDecl(){try{let next=[...$('declRows').children].map(r=>{let name=r.querySelector('.dn').value.trim(),type=r.querySelector('.dt').value.trim().toUpperCase(),section=r.querySelector('.ds').value,initial=JSON.parse(r.querySelector('.di').value||'0'),old=vars.find(d=>d.name===name&&d.type===type);return {...(old||{}),name,type,section,initial}});if(next.length>64)throw Error('Maximum 64 variables');E.createMemory(next);vars=next;hasEdit=true;ast=null;$('declModal').close();resetMemory();clearTests();diag(tr('Interfaz actualizada; verifica el programa.','Interface updated; check the program.'))}catch(e){$('declError').textContent=e.message}}
+function download(name,content,type='text/plain'){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function project(){return {format:'PLCpedia-SCL-1.6',lesson:lesson.id,custom,practice:inPractice,code:$('code').value,variables:vars}}
+function loadProject(o){if(o.format!=='PLCpedia-SCL-1.6'||typeof o.code!=='string'||o.code.length>40000||!Array.isArray(o.variables)||o.variables.length>64)throw Error('Proyecto incompatible / Incompatible project');let valid=o.variables.map(d=>{if(typeof d.name!=='string'||typeof d.type!=='string'||!['Input','Output','Static','Temp'].includes(d.section))throw Error('Invalid declaration');let ret={name:d.name,type:d.type.toUpperCase(),section:d.section,initial:d.initial};if(typeof d.unit==='string')ret.unit=d.unit.slice(0,10);if(Number.isFinite(d.min))ret.min=d.min;if(Number.isFinite(d.max))ret.max=d.max;return ret});E.createMemory(valid);lesson=LESSONS.find(l=>l.id===o.lesson)||LESSONS[0];custom=!!o.custom;inPractice=!!o.practice&&!custom;vars=valid;$('code').value=o.code;ast=null;hasEdit=false;clearTests();renderLesson();resetMemory();diag(tr('Proyecto cargado.','Project loaded.'));$('projectModal').close();showPage('studio')}
+function exportCSV(){const q=x=>'"'+String(x).replace(/"/g,'""')+'"';download('PLCpedia_interfaz.csv','\uFEFF'+['Nombre,Tipo,Seccion,Inicial',...vars.map(d=>[d.name,d.type,d.section,JSON.stringify(d.initial)].map(q).join(','))].join('\r\n'),'text/csv;charset=utf-8')}
+const identifier=s=>/^[A-Za-z_][A-Za-z_0-9]*$/.test(s)&&!['TRUE','FALSE','IF','THEN','ELSE','AND','OR','NOT'].includes(s.toUpperCase());
+function ladExpression(){let groups=[[]];for(let [i,r] of lad.entries()){if(i&&r.join==='OR')groups.push([]);groups.at(-1).push((r.nc?'NOT ':'')+'#'+r.name)}return groups.map(g=>g.length>1?'('+g.join(' AND ')+')':g[0]).join(' OR ')}
+function renderLad(){
+ $('ladRows').innerHTML=lad.map((r,i)=>'<div class="lad-row"><input aria-label="Contact name" value="'+esc(r.name)+'" data-i="'+i+'" data-key="name"><select data-i="'+i+'" data-key="nc" aria-label="Contact type"><option value="0" '+(!r.nc?'selected':'')+'>'+tr('NA','NO')+'</option><option value="1" '+(r.nc?'selected':'')+'>'+tr('NC','NC')+'</option></select>'+(i?'<select aria-label="Join" data-i="'+i+'" data-key="join"><option '+(r.join==='AND'?'selected':'')+'>AND</option><option '+(r.join==='OR'?'selected':'')+'>OR</option></select>':'<span class="chip">'+tr('Inicio','Start')+'</span>')+'</div>').join('');
+ $('ladRows').querySelectorAll('input,select').forEach(el=>el.onchange=()=>{let r=lad[+el.dataset.i];r[el.dataset.key]=el.dataset.key==='nc'?el.value==='1':el.value;updateLad()});updateLad()
+}
+function updateLad(){let coil=$('ladCoil').value.trim(),valid=identifier(coil)&&lad.every(r=>identifier(r.name))&&!lad.some(r=>r.name.toUpperCase()===coil.toUpperCase());$('ladCode').textContent=valid?'#'+coil+' := '+ladExpression()+';':tr('Usa identificadores válidos distintos de la bobina.','Use valid identifiers distinct from the output coil.');$('openLad').disabled=!valid;let rows=[[]];for(let [i,r] of lad.entries()){if(i&&r.join==='OR')rows.push([]);rows.at(-1).push('--|'+(r.nc?'/':' ')+'|-- '+r.name+' ')}$('ladDrawing').textContent=rows.map((r,i)=>(rows.length>1?'├── ':'│── ')+r.join('')+(i===0?'──( '+coil+' )':'──┤')).join('\n')}
+function openLad(){if($('openLad').disabled)return;if(hasEdit&&!confirm(tr('¿Reemplazar código sin guardar?','Replace unsaved code?')))return;let coil=$('ladCoil').value.trim();vars=[...new Map(lad.map(r=>[r.name.toUpperCase(),input(r.name,'BOOL',false)])).values(),output(coil,'BOOL',false)];lesson=LESSONS[1];custom=true;inPractice=false;$('code').value='#'+coil+' := '+ladExpression()+';';ast=null;hasEdit=true;clearTests();renderLesson();resetMemory();diag(tr('Red LAD convertida.','LAD rung converted.'));showPage('studio')}
+function help(){let es=lang==='es';$('helpText').innerHTML=es?`<h3>1 · Simula</h3><p>Elige una unidad, cambia las entradas y pulsa Verificar y Ciclo. RUN ejecuta un ciclo cada 300 ms; el reloj virtual avanza 100 ms por ciclo.</p><h3>2 · Depura</h3><p>Paso muestra instantáneas de las instrucciones del ciclo; las salidas se confirman al terminar. STOP cancela la vista previa sin aplicar cambios. El límite de pasos evita bucles infinitos. Ctrl+Espacio muestra sugerencias y Tab las acepta.</p><h3>3 · Exporta</h3><p>Descarga el cuerpo .scl y la interfaz CSV. En TIA Portal crea un FC o FB en SCL, declara sus variables, adapta el cuerpo y comprueba la compilación. Si necesitas memoria Static o TON, usa FB con DB de instancia según las instrucciones de STEP 7.</p><h3>Modo proyector</h3><p>F2 cambia entre laptop y proyector. Usa Todo, Editor, Variables o Proceso; Alt+1 a Alt+4 cambian la vista. Ajusta la letra entre 18 y 40 pt. F8 ejecuta un ciclo, F9 avanza un paso y Alt+R inicia/detiene RUN. El botón ⛶ solicita pantalla completa. La lógica y la memoria no cambian al cambiar de vista.</p><h3>Alcance</h3><p>Subconjunto educativo, no compilador Siemens. No admite bloques múltiples, direcciones físicas, llamadas arbitrarias, UDT completos, interrupciones ni todas las conversiones IEC. TEMP se reinicia en cada ciclo; el temporizador TON se aproxima por pasos de 100 ms. No es un modelo de seguridad, ni de tiempos exactos de CPU. Los gemelos son visualizaciones locales simplificadas.</p><h3>Datos</h3><p>El nuevo módulo funciona sin servidor ni conexión PLC. Guarda proyectos JSON; el almacenamiento local depende del navegador. El tutor es por reglas. No hay sincronización de variables con el editor LAD anterior ni con un PLC real.</p>`:`<h3>1 · Simulate</h3><p>Choose a unit, change inputs and press Check then Scan. RUN executes every 300 ms; virtual time advances 100 ms per scan.</p><h3>2 · Debug</h3><p>Step previews individual instruction snapshots; outputs commit at the end. STOP cancels the preview. An execution limit prevents infinite loops. Ctrl+Space opens suggestions and Tab accepts them.</p><h3>3 · Export</h3><p>Download the .scl body and interface CSV. In TIA Portal create an SCL FC or FB, declare variables, adapt the body and check compilation. For Static memory or TON use an FB and appropriate instance DB.</p><h3>Projector mode</h3><p>F2 switches laptop/projector. Choose All, Editor, Variables or Process; Alt+1 through Alt+4 switch views. Set code text from 18 to 40 pt. F8 scans, F9 steps and Alt+R starts/stops RUN. The ⛶ button requests full screen. Layout changes do not change logic or memory.</p><h3>Scope</h3><p>Educational subset, not a Siemens compiler. Multiple blocks, physical addresses, arbitrary calls, full UDTs, interrupts and all IEC conversions are not supported. TEMP resets per scan; TON uses a 100 ms time step. Not a safety or CPU timing model. Twins are simplified local visualizations.</p><h3>Data</h3><p>This module is offline and does not connect to a PLC. Save JSON projects; browser storage may vary. Tutor is rule-based. Variables are not synchronized with older LAD editors or a physical PLC.</p>`}
+
+const suggestions=()=>{let c=$('code'),m=c.value.slice(0,c.selectionStart).match(/#?[A-Za-z_][A-Za-z_0-9]*$/);if(!m)return [];let part=m[0];let choices=part.startsWith('#')?vars.map(d=>'#'+d.name):['IF','THEN','ELSE','ELSIF','END_IF','CASE','OF','END_CASE','FOR','TO','BY','DO','END_FOR','WHILE','END_WHILE','REPEAT','UNTIL','END_REPEAT','TRUE','FALSE','AND','OR','NOT','XOR','MOD','ABS','LIMIT','NORM_X','SCALE_X','INT_TO_REAL','DINT_TO_REAL','REAL_TO_INT','SQRT','TRUNC'];return choices.filter(x=>x.toUpperCase().startsWith(part.toUpperCase())&&x.toUpperCase()!==part.toUpperCase()).slice(0,7)};
+function showSuggestions(force=false){let c=$('code'),part=c.value.slice(0,c.selectionStart).match(/#?[A-Za-z_][A-Za-z_0-9]*$/)?.[0]||'';let opts=force&&!part?['IF','CASE','FOR','WHILE','REPEAT','NORM_X','SCALE_X',...vars.slice(0,3).map(d=>'#'+d.name)]:suggestions();let box=$('suggestions');box.replaceChildren();for(let x of opts){let b=document.createElement('button');b.textContent=x;b.onmousedown=e=>e.preventDefault();b.onclick=()=>insertSuggestion(x);box.append(b)}}
+function insertSuggestion(x){let c=$('code'),part=c.value.slice(0,c.selectionStart).match(/#?[A-Za-z_][A-Za-z_0-9]*$/)?.[0]||'',start=c.selectionStart-part.length;c.setRangeText(x,start,c.selectionEnd,'end');c.dispatchEvent(new Event('input'));$('suggestions').replaceChildren();c.focus()}
+
+$('code').addEventListener('input',()=>{stopRun();cancelStep();ast=null;hasEdit=true;errorLine=0;clearTests();highlight();cursor();renderOutputs();renderTrace();diag(tr('Código modificado; verifica antes de ejecutar.','Code changed; check before running.'));$('editorStatus').textContent='SCL · '+tr('Editado','Edited');showSuggestions()});
+$('code').addEventListener('scroll',syncScroll);$('code').addEventListener('click',cursor);$('code').addEventListener('keyup',cursor);
+$('code').addEventListener('keydown',e=>{if(e.ctrlKey&&e.code==='Space'){e.preventDefault();showSuggestions(true);return}if(e.key==='Escape'){$('suggestions').replaceChildren();return}if(e.key==='Tab'){e.preventDefault();let first=$('suggestions').querySelector('button');if(first){insertSuggestion(first.textContent);return}let x=$('code'),s=x.selectionStart,end=x.selectionEnd;x.setRangeText('    ',s,end,'end');x.dispatchEvent(new Event('input'))}});
+$('compile').onclick=()=>{stopRun();cancelStep();compile();renderOutputs()};$('scan').onclick=()=>{stopRun();doScan()};$('step').onclick=doStep;$('run').onclick=runToggle;$('stop').onclick=()=>{stopRun();cancelStep();renderOutputs();renderTrace();highlight();diag(tr('Simulación detenida.','Simulation stopped.'))};$('reset').onclick=()=>{resetMemory();diag(tr('Memoria reiniciada a valores iniciales; código conservado.','Memory reset to initial values; code retained.'))};
+$('lessonSelect').onchange=e=>loadLesson(e.target.value);$('hintBtn').onclick=tutor;$('editVars').onclick=openDecl;$('addVar').onclick=()=>addDecl();$('saveVars').onclick=applyDecl;$('exportScl').onclick=()=>download('PLCpedia_'+lesson.id+'.scl',$('code').value,'text/plain;charset=utf-8');
+$('projectBtn').onclick=()=>{$('projectInfo').textContent='';$('projectModal').showModal()};$('exportJson').onclick=()=>download('PLCpedia_'+lesson.id+'.json',JSON.stringify(project(),null,2),'application/json');$('exportCsv').onclick=exportCSV;$('importJson').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>200000)throw Error('File too large');let o=JSON.parse(await f.text());if(hasEdit&&!confirm(tr('¿Reemplazar código sin guardar?','Replace unsaved code?')))return;loadProject(o)}catch(err){$('projectInfo').textContent=err.message}finally{e.target.value=''}};
+$('saveLocal').onclick=()=>{let ok=storageSet('plcpedia_scl_project_v16',project());$('projectInfo').textContent=ok?tr('Guardado en este navegador.','Saved in this browser.'):tr('Almacenamiento no disponible; usa JSON.','Storage unavailable; use JSON.');if(ok)hasEdit=false};$('loadLocal').onclick=()=>{try{let o=storageGet('plcpedia_scl_project_v16',null);if(!o)throw Error(tr('Sin proyecto guardado.','No saved project.'));if(hasEdit&&!confirm(tr('¿Reemplazar código sin guardar?','Replace unsaved code?')))return;loadProject(o)}catch(e){$('projectInfo').textContent=e.message}};
+document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>$(x.dataset.close).close());document.querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>showPage(x.dataset.page));
+$('lang').onclick=()=>{lang=lang==='es'?'en':'es';storageSet('plcpedia_scl_lang',lang);translate();renderLesson();renderVars();renderPlant();renderTrace();help();stateStatus();showPage(page)};
+lad=[{name:'Marcha',nc:false,join:'AND'},{name:'Paro',nc:true,join:'AND'}];$('addContact').onclick=()=>{if(lad.length<6){lad.push({name:'Contacto'+(lad.length+1),nc:false,join:'AND'});renderLad()}};$('ladCoil').oninput=updateLad;$('openLad').onclick=openLad;
+// Teaching Studio controls are presentation-only. The SCL state and virtual
+// clock remain unchanged when the layout, theme or font changes.
+let projection=false,focusMode='all',menuOpen=false;
+let classroomSettings=storageGet('plcpedia_teaching_v161',{font:18,deskTheme:'light',projectTheme:'dark'});
+if(!classroomSettings||typeof classroomSettings!=='object')classroomSettings={};
+let classroomFont=Math.max(18,Math.min(40,Math.round(Number(classroomSettings.font)||18)));
+let deskTheme=classroomSettings.deskTheme==='dark'?'dark':'light';
+let projectTheme=classroomSettings.projectTheme==='light'?'light':'dark';
+function saveTeaching(){storageSet('plcpedia_teaching_v161',{font:classroomFont,deskTheme,projectTheme})}
+function setClassroomFont(v){classroomFont=Math.max(18,Math.min(40,Math.round(Number(v)||18)));document.body.style.setProperty('--teaching-font',classroomFont+'pt');$('projectFont').value=classroomFont;$('fontValue').textContent=classroomFont+' pt';$('fontDown').disabled=classroomFont<=18;$('fontUp').disabled=classroomFont>=40;saveTeaching();requestAnimationFrame(()=>{revealExecutionLine();syncScroll()})}
+function updateTeaching(){
+ document.body.classList.toggle('projector',projection);document.body.classList.toggle('menu-open',projection&&menuOpen);
+ document.body.dataset.theme=projection?projectTheme:deskTheme;document.body.dataset.focus=focusMode;document.body.dataset.page=page;
+ $('projectMode').textContent=projection?tr('Laptop','Laptop'):tr('Proyector','Projector');$('projectMode').setAttribute('aria-pressed',String(projection));$('projectMode').title=projection?tr('Volver al modo laptop (F2)','Return to laptop mode (F2)'):tr('Activar modo proyector (F2)','Enable projector mode (F2)');
+ $('menuMode').textContent=menuOpen?tr('Ocultar menú','Hide menu'):tr('Menú','Menu');$('menuMode').setAttribute('aria-pressed',String(menuOpen));$('menuMode').title=tr('Mostrar u ocultar navegación','Show or hide navigation');
+ let dark=document.body.dataset.theme==='dark';$('themeMode').textContent=dark?'☀':'☾';$('themeMode').setAttribute('aria-pressed',String(dark));$('themeMode').title=dark?tr('Tema claro','Light theme'):tr('Tema oscuro','Dark theme');$('themeMode').setAttribute('aria-label',$('themeMode').title);
+ let full=!!document.fullscreenElement;$('fullMode').textContent=full?'⛶ −':'⛶';$('fullMode').title=full?tr('Salir de pantalla completa','Exit full screen'):tr('Pantalla completa','Full screen');$('fullMode').setAttribute('aria-label',$('fullMode').title);
+ document.querySelectorAll('[data-focus-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.focusView===focusMode)));
+ let toolbar=$('mainToolbar');if(projection&&page==='studio'){if(toolbar.parentNode!==$('projectionActions'))$('projectionActions').append(toolbar)}else if(toolbar.previousElementSibling!==$('toolbarHome'))$('toolbarHome').after(toolbar);
+ $('projectionLesson').innerHTML=$('lessonSelect').innerHTML;$('projectionLesson').value=$('lessonSelect').value;
+ updateProjectionSummary();requestAnimationFrame(()=>{document.body.style.setProperty('--top-height',document.querySelector('.top').offsetHeight+'px');revealExecutionLine();syncScroll()});
+}
+function toggleProjection(){projection=!projection;menuOpen=projection&&page!=='studio';if(projection)focusMode='all';updateTeaching();window.scrollTo({top:0,behavior:'instant'})}
+function setFocusView(v){if(!['all','editor','variables','process'].includes(v))return;focusMode=v;updateTeaching();window.scrollTo({top:0,behavior:'instant'})}
+function updateProjectionSummary(){
+ $('projSummary').textContent=tr('Ciclo ','Scan ')+cycle+' · '+(cycle*.1).toFixed(1)+' s'+(currentLine?' · '+tr('Línea ','Line ')+currentLine:'');
+ $('projDiagnostic').textContent=$('diagnostic').textContent;
+ $('projDiagnostic').style.color=errorLine?'var(--red)':'var(--muted)';
+}
+function revealExecutionLine(){
+ if(!projection||page!=='studio'||(focusMode!=='editor'&&focusMode!=='all'))return;
+ let n=errorLine||currentLine;if(n<1)return;let code=$('code'),lh=parseFloat(getComputedStyle(code).lineHeight)||35;if(!code.clientHeight)return;
+ let top=13+(n-1)*lh,bottom=top+lh;
+ if(top<code.scrollTop+8)code.scrollTop=Math.max(0,top-lh);
+ else if(bottom>code.scrollTop+code.clientHeight-8)code.scrollTop=Math.max(0,bottom-code.clientHeight+lh);
+ syncScroll();
+}
+async function toggleFull(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('Fullscreen unavailable')}catch(e){alert(tr('Pantalla completa no disponible en este navegador. En laptop use F11 o el menú del navegador.','Full screen unavailable in this browser. On a laptop use F11 or the browser menu.'))}finally{updateTeaching()}
+}
+$('projectMode').onclick=toggleProjection;
+$('menuMode').onclick=()=>{menuOpen=!menuOpen;updateTeaching()};
+$('themeMode').onclick=()=>{if(projection)projectTheme=projectTheme==='dark'?'light':'dark';else deskTheme=deskTheme==='dark'?'light':'dark';saveTeaching();updateTeaching()};
+$('fullMode').onclick=toggleFull;
+document.addEventListener('fullscreenchange',updateTeaching);
+$('projectFont').oninput=e=>setClassroomFont(e.target.value);
+$('fontDown').onclick=()=>setClassroomFont(classroomFont-1);$('fontUp').onclick=()=>setClassroomFont(classroomFont+1);
+document.querySelectorAll('[data-focus-view]').forEach(b=>b.onclick=()=>setFocusView(b.dataset.focusView));
+$('projectionLesson').onchange=e=>{let value=e.target.value;loadLesson(value);$('projectionLesson').value=$('lessonSelect').value};
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.defaultPrevented||document.querySelector('dialog[open]'))return;
+ if(e.key==='F2'){e.preventDefault();toggleProjection();return}
+ if(!projection||page!=='studio')return;
+ if(e.altKey&&['1','2','3','4'].includes(e.key)){e.preventDefault();setFocusView(['all','editor','variables','process'][Number(e.key)-1]);return}
+ if(e.key==='F8'){e.preventDefault();if(!$('scan').disabled)$('scan').click()}
+ if(e.key==='F9'){e.preventDefault();if(!$('step').disabled)$('step').click()}
+ if(e.altKey&&e.key.toLowerCase()==='r'){e.preventDefault();if(running||stepResult)$('stop').click();else $('run').click()}
+});
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>document.body.style.setProperty('--top-height',document.querySelector('.top').offsetHeight+'px')).observe(document.querySelector('.top'));
+setClassroomFont(classroomFont);
+
+translate();help();loadLesson('fan');renderLad();updateTeaching();
+</script></body></html>
