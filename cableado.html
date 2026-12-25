@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e29">
+<title>PLCpedia · Virtual Wiring Lab v1.8</title>
+<link rel="stylesheet" href="wiring.css">
+<script defer src="wiring-data.js"></script><script defer src="wiring.js"></script>
+</head>
+<body>
+<header class="bar"><a href="index.html" class="brand"><img src="logo.svg" alt="PLCpedia"><span><b>VIRTUAL WIRING LAB</b><small>v1.8 · TECNM CAMPUS CULIACÁN</small></span></a><div class="actions top-actions"><button id="lang" aria-label="English">EN</button><button id="project" aria-pressed="false"><span data-es="Proyector" data-en="Projector">Proyector</span></button><button id="full" title="Pantalla completa" aria-label="Pantalla completa">⛶</button><a href="index.html" class="btn back" data-es="Academia ↗" data-en="Academy ↗">Academia ↗</a></div></header>
+<main>
+<div class="intro">
+ <div><div class="kicker">SIEMENS S7-1200 · TIA PORTAL V17</div><h1 data-es="Laboratorio de conexiones virtuales" data-en="Virtual wiring laboratory">Laboratorio de conexiones virtuales</h1><p data-es="Selecciona dos bornes funcionales para tender un cable. Construye el circuito, valida las redes y prueba el proceso virtual." data-en="Select two functional terminals to add a wire. Build the circuit, validate nets and test the virtual process.">Selecciona dos bornes funcionales para tender un cable. Construye el circuito, valida las redes y prueba el proceso virtual.</p></div>
+ <div class="progress-card"><small data-es="Prácticas comprobadas" data-en="Validated exercises">Prácticas comprobadas</small><strong id="progress">0 / 7</strong><div class="progress"><i id="progressbar"></i></div></div>
+</div>
+<div class="warning"><strong data-es="Solo simulación didáctica." data-en="Educational simulation only.">Solo simulación didáctica.</strong> <span data-es="Los bornes son simbólicos: no representan pinout, polaridad de una CPU concreta ni circuitos de fuerza o de seguridad. No conectar equipos siguiendo esta vista." data-en="Terminals are symbolic: they do not represent a pinout, the polarity of a particular CPU, power circuits or safety circuits. Do not wire equipment from this view.">Los bornes son simbólicos: no representan pinout, polaridad de una CPU concreta ni circuitos de fuerza o de seguridad. No conectar equipos siguiendo esta vista.</span></div>
+<div id="stations" class="stations" role="navigation" aria-label="Estaciones"></div>
+<section class="lesson-head panel">
+ <div><span class="kicker" id="lesson-cat"></span><h2 id="lesson-title"></h2><p id="lesson-goal"></p></div>
+ <div class="head-actions"><button id="hint" class="btn" data-es="Pistas" data-en="Hints">Pistas</button><button id="solution" class="btn" data-es="Cargar ejemplo" data-en="Load example">Cargar ejemplo</button><button id="reset" class="btn" data-es="Reiniciar práctica" data-en="Reset exercise">Reiniciar práctica</button></div>
+</section>
+<div id="hintbox" class="panel" hidden></div>
+<div class="layout">
+ <section class="panel workspace">
+  <div class="workspace-head"><div><h2 data-es="Mesa de trabajo" data-en="Wiring bench">Mesa de trabajo</h2><p class="muted" id="selection" role="status"></p></div><div class="actions"><button id="undo" data-es="Deshacer" data-en="Undo">Deshacer</button><button id="validate" class="primary" data-es="Validar circuito" data-en="Validate circuit">Validar circuito</button></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="bench-frame"><div id="bench" class="bench"><canvas id="wires" aria-hidden="true"></canvas><div id="devices" class="devices"></div></div></div>
+  <div class="workspace-foot"><label class="inline-label" data-es="Color del cable" data-en="Wire color">Color del cable</label><div id="colors" class="colors"></div><span id="wireCount" class="muted"></span></div>
+  <div class="wirelist" id="wirelist"></div>
+ </section>
+ <aside class="stack">
+  <section class="panel"><div class="section-title"><h2 data-es="Diagnóstico" data-en="Diagnostics">Diagnóstico</h2><span class="pill" id="diagnosticBadge" role="status">—</span></div><div id="diagnosis" class="diagnosis"></div></section>
+  <section class="panel"><div class="section-title"><h2 data-es="Simulación" data-en="Simulation">Simulación</h2><span class="pill" id="powerBadge">OFF</span></div><button class="power" id="power" disabled data-es="Activar simulación" data-en="Enable simulation">Activar simulación</button><div id="controls"></div><div id="metrics" class="metrics" aria-live="off"></div></section>
+  <section class="panel"><h2 data-es="Calificación formativa" data-en="Formative grade">Calificación formativa</h2><div class="scoreline"><strong id="score">0</strong><span>/ 100</span></div><div id="scoreparts" class="scoreparts"></div><button id="test" data-es="Ejecutar pruebas" data-en="Run tests" disabled>Ejecutar pruebas</button><div id="testresults" class="stack compact"></div></section>
+ </aside>
+</div>
+<div class="bottom">
+ <section class="panel"><h2 data-es="Bitácora de práctica" data-en="Exercise log">Bitácora de práctica</h2><p class="muted" data-es="Registra resultados observados y qué corregiste. El avance y las notas se guardan en este navegador." data-en="Record observed results and what you corrected. Progress and notes are saved in this browser.">Registra resultados observados y qué corregiste. El avance y las notas se guardan en este navegador.</p><label class="field"><span data-es="Alias del equipo (opcional)" data-en="Team alias (optional)">Alias del equipo (opcional)</span><input id="alias" maxlength="80" placeholder="Equipo 03"></label><label class="field"><span data-es="Observaciones" data-en="Observations">Observaciones</span><textarea id="notes" maxlength="4000" rows="4" data-placeholder-es="Explica la conexión, resultado y diagnóstico…" data-placeholder-en="Explain the wiring, result and diagnosis…"></textarea></label><div class="actions"><button id="export" class="primary" data-es="Descargar informe JSON" data-en="Download JSON report">Descargar informe JSON</button><button id="csv" data-es="Informe CSV" data-en="CSV report">Informe CSV</button><button id="print" data-es="Imprimir / PDF" data-en="Print / PDF">Imprimir / PDF</button></div></section>
+ <section class="panel"><h2 data-es="Referencia para el aula" data-en="Classroom references">Referencia para el aula</h2><div id="reference" class="stack compact"></div><a href="qr-wiring.svg" download="PLCpedia_QR_Wiring.svg" data-es="Descargar QR de este laboratorio" data-en="Download QR for this lab">Descargar QR de este laboratorio</a><p class="muted" data-es="Para una instalación real, verificar referencia exacta, configuración y manual del fabricante con personal calificado. Esta aplicación no controla PLCs ni variadores reales." data-en="For real installations, verify the exact part number, configuration and manufacturer's manual with qualified personnel. This application does not control physical PLCs or drives.">Para una instalación real, verificar referencia exacta, configuración y manual del fabricante con personal calificado. Esta aplicación no controla PLCs ni variadores reales.</p></section>
+</div>
+<footer><span>PLCpedia · M.C. Alejandro Triunfo Cruz</span><span data-es="Proyecto educativo independiente · sin afiliación a Siemens" data-en="Independent educational project · not affiliated with Siemens">Proyecto educativo independiente · sin afiliación a Siemens</span></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<noscript><p>Active JavaScript / Enable JavaScript. <a href="index.html">Academy</a></p></noscript>
+</body>
+</html>

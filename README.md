@@ -22,3 +22,15 @@ Los laboratorios existentes son herramientas independientes de simulación didá
 ## Verificación local
 
 Se revisaron las rutas originales (HTTP 200) y se probaron en Chromium: los nueve módulos en portada, búsqueda y filtro, registro persistente de tareas, notas y estado, cuestionario de tres preguntas, examen integrador de diez preguntas con cálculo de puntuación, rúbrica y límites, exportación/importación JSON, tratamiento de entradas de usuario como texto, cambio de idioma, proyector, tamaño móvil y visualización del QR.
+
+## v1.8 — Virtual Wiring Lab
+
+Abre `cableado.html` desde la portada o la navegación de Academy. Incluye siete estaciones bilingües de conexiones funcionales (digital 24 V, 0–10 V, 4–20 mA, PT100 de tres hilos, encoder NPN con interfaz virtual, contactor y MICROMASTER 440/motor virtual).
+
+Selecciona dos bornes para agregar un cable; permite eliminar cables o deshacer el último y elegir colores. La validación compara las redes conectadas mediante componentes conexas y admite topologías equivalentes y los dos conductores del mismo extremo RTD intercambiados. Identifica redes faltantes, redes incompatibles y posibles cortos virtuales de alimentación–referencia. La simulación está bloqueada hasta validar un circuito correcto y se apaga ante modificaciones. Las pruebas deterministas del modelo dan una calificación formativa (70 puntos de conexiones, 20 de pruebas, 10 por registro textual de bitácora). La bitácora no se califica por calidad de contenido automáticamente. El botón de ejemplo carga una solución y marca la práctica como asistida; los estudiantes deben construir su propio circuito si se exige trabajo individual.
+
+Se conserva el almacenamiento de Academy v1.7 y se utiliza una clave separada para el laboratorio. El progreso, los cables y la bitácora se guardan en el navegador. Exportación JSON y CSV del laboratorio: informes separados de Academy; no se importan al panel docente v1.7. La impresión muestra la práctica actual. No hay autenticación ni sincronización con equipos y módulos existentes.
+
+El modelo usa terminales funcionales, no pinouts. No incluye esquemas de fuerza, dispositivos de seguridad, fuentes físicas ni parametrización real. El variador y el motor usan una relación de velocidad ideal de 0–1800 RPM; el encoder virtual usa 600 pulsos/vuelta, no una especificación del equipo del docente. Se incluyen enlaces a manuales oficiales del fabricante para consultar el hardware concreto. No se debe cablear ni energizar un equipo real basándose en este laboratorio.
+
+**Pruebas de regresión locales:** revisión en Chromium de los siete montajes y sus tres casos automáticos por estación (21 total), redes equivalentes, cortocircuito y bloqueo de simulación, intercambio de hilos PT100, modificación con simulación activa, persistencia, calificación, informes, idiomas, modo proyector y diseño móvil. También se ejecutó la regresión de Academy v1.7 sin errores de JavaScript.
