@@ -1,16 +1,35 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121820"><title>PLCpedia | Curso de automatización</title>
-<style>:root{color-scheme:dark;font:100%/1.55 system-ui;--bg:#121820;--panel:#1b2832;--line:#455460;--ink:#f4f8fa;--muted:#c0d0da;--orange:#ff7900;--cyan:#75ebe1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header,main,footer{max-width:1080px;margin:auto;padding:0 clamp(17px,4vw,45px)}header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:83px}header img{width:min(56vw,180px);background:white;border-radius:7px;padding:5px}button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:7px 13px;font:inherit;cursor:pointer}a{color:var(--cyan);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.hero{border-top:4px solid var(--orange);background:linear-gradient(125deg,#1b2832 35%,#194747);border-radius:14px;padding:clamp(18px,5vw,52px);margin:8px 0 30px}.hero p{max-width:62ch;color:var(--muted)}h1{font-size:clamp(2.35rem,7vw,4.75rem);line-height:1;letter-spacing:-.055em;margin:.15em 0}.label{font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:750}.start{display:inline-block;padding:10px 15px;border-radius:8px;background:var(--orange);color:var(--bg);font-weight:750;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.grid a{display:flex;flex-direction:column;gap:6px;min-height:132px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.grid a:hover{border-color:var(--orange)}.grid strong{font-size:1.1rem}.grid span,footer{color:var(--muted)}footer{padding-block:26px}</style></head>
-<body><header><img src="logo.svg" alt="PLCpedia"><button id="lang" lang="en">English</button></header><main><section class="hero"><div class="label" data-en="Independent educational project">Proyecto educativo independiente</div><h1 data-en="Industrial automation course">Curso de automatización industrial</h1><p data-en="Explore PLCs, build virtual projects and test SCL cycle by cycle. No hardware connection or student account required.">Explora PLC, construye proyectos virtuales y prueba SCL ciclo a ciclo. No necesitas conectar equipos ni crear una cuenta de alumno.</p><a class="start" href="scl.html" data-en="Open the SCL lab">Abre el laboratorio SCL</a></section>
-<h2 data-en="Course modules">Módulos del curso</h2><div class="grid">
-<a href="catalogo.html"><strong data-en="PLC encyclopedia">Enciclopedia PLC</strong><span data-en="Catalog, comparison, timeline and references.">Catálogo, comparador, historia y referencias.</span></a>
-<a href="laboratorio-v17.html"><strong data-en="S7-1200 V17 lab">Laboratorio S7-1200 V17</strong><span data-en="Guided exercises for TIA Portal.">Prácticas guiadas para TIA Portal.</span></a>
-<a href="ingenieria.html"><strong data-en="Engineering Studio">Estudio de ingeniería</strong><span data-en="Virtual tags, I/O, blocks and HMI.">Variables, E/S, bloques y HMI virtual.</span></a>
-<a href="gemelos.html"><strong data-en="Digital twins">Gemelos digitales</strong><span data-en="Explore simulated industrial processes.">Explora procesos industriales simulados.</span></a>
-<a href="ia-industrial.html"><strong data-en="Industrial AI">IA industrial</strong><span data-en="Practice anomaly analysis with simulated data.">Practica el análisis de anomalías con datos simulados.</span></a>
-<a href="conectividad.html"><strong data-en="Connectivity demo">Conectividad en modo DEMO</strong><span data-en="Browser-only encoder signal exercise.">Ejercicio de señal del encoder, solo en el navegador.</span></a>
-<a href="scl.html"><strong>SCL Teaching Studio</strong><span data-en="12 units, code editor and projector mode.">12 unidades, editor de código y modo proyector.</span></a>
-<a href="tres-bandas.html"><strong data-en="Three-conveyor practice">Práctica de tres bandas</strong><span data-en="Sequence, fault diagnosis and student self-assessment.">Secuencia, diagnóstico de fallas y autoevaluación del alumno.</span></a>
-<a href="dos-bombas.html"><strong data-en="Capstone: two-pump alternation">Proyecto integrador: alternancia de dos bombas</strong><span data-en="LAD, FB/DB, HMI and a printable six-case test log.">LAD, FB/DB, HMI y bitácora imprimible de seis pruebas.</span></a>
-</div><p><a href="simulador-dos-bombas.html" data-en="Open the two-pump simulator">Abre el simulador de dos bombas</a></p><p><a href="alternancia-dos-bombas-alumno.pdf" data-en="Two-pump project: student PDF (ES/EN)">Proyecto de dos bombas: PDF del alumno (ES/EN)</a></p></main>
-<footer data-en="Classroom simulations only. No PLC or industrial network is connected.">Simulaciones para el aula. No hay conexión a PLC ni a redes industriales.</footer>
-<script>const pairs=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent]);let en=false;document.getElementById('lang').onclick=e=>{en=!en;document.documentElement.lang=en?'en':'es';pairs.forEach(([n,es])=>n.textContent=en?n.dataset.en:es);e.target.textContent=en?'Español':'English';e.target.lang=en?'es':'en';};</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e29"><meta name="description" content="PLCpedia Academy: formación didáctica en automatización, Siemens S7-1200 y TIA Portal V17.">
+<title>PLCpedia Academy | Virtual Engineering Studio v1.7</title>
+<link rel="stylesheet" href="academy.css">
+<script defer src="academy-data.js"></script><script defer src="academy.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<header class="top">
+ <a class="brand" href="#inicio" aria-label="PLCpedia Academy"><img src="logo.svg" alt="PLCpedia"><span><b>ACADEMY</b><small>VIRTUAL ENGINEERING STUDIO</small></span></a>
+ <div class="top-tools"><button id="lang" class="ghost" type="button" aria-label="English">EN</button><button id="projector" class="ghost" type="button"><span aria-hidden="true">▣</span> <span data-es="Proyector" data-en="Projector">Proyector</span></button><button id="fullscreen" class="ghost optional" type="button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div>
+</header>
+<div class="app">
+<aside class="sidebar">
+ <div class="identity"><span class="eyebrow">TECNM · CAMPUS CULIACÁN</span><strong>M.C. Alejandro Triunfo Cruz</strong><span data-es="Controladores lógicos programables" data-en="Programmable logic controllers">Controladores lógicos programables</span></div>
+ <nav aria-label="Academy">
+  <a href="#inicio" data-route="inicio"><span aria-hidden="true">⌂</span><span data-es="Inicio" data-en="Overview">Inicio</span></a>
+  <a href="#curso" data-route="curso"><span aria-hidden="true">▤</span><span data-es="Ruta de aprendizaje" data-en="Learning path">Ruta de aprendizaje</span></a>
+  <a href="#evaluacion" data-route="evaluacion"><span aria-hidden="true">✓</span><span data-es="Evaluaciones" data-en="Assessments">Evaluaciones</span></a>
+  <a href="#docente" data-route="docente"><span aria-hidden="true">▦</span><span data-es="Panel docente" data-en="Instructor panel">Panel docente</span></a>
+  <a href="#recursos" data-route="recursos"><span aria-hidden="true">↓</span><span data-es="Recursos y QR" data-en="Resources & QR">Recursos y QR</span></a>
+ </nav>
+ <div class="side-bottom"><span class="status"><i></i><span data-es="Simulación educativa" data-en="Educational simulation">Simulación educativa</span></span><span data-es="Sin conexión a equipos reales" data-en="No live hardware connection">Sin conexión a equipos reales</span><a href="portal-v1-6.html" data-es="Portada anterior ↗" data-en="Previous home ↗">Portada anterior ↗</a></div>
+</aside>
+<main id="main" tabindex="-1">
+ <div id="view" aria-live="off"></div>
+ <footer><span>PLCpedia Academy · v1.7</span><span data-es="Proyecto educativo independiente · no afiliado a Siemens" data-en="Independent educational project · not affiliated with Siemens">Proyecto educativo independiente · no afiliado a Siemens</span></footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><main><p>Active JavaScript para usar Academy. / Enable JavaScript to use Academy.</p><a href="portal-v1-6.html">Abrir módulos / Open modules</a></main></noscript>
+</body></html>
