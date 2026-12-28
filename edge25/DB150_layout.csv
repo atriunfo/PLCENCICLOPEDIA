@@ -1,0 +1,8 @@
+Nombre,Tipo,Offset previsto,Unidad,Origen
+Schema,DInt,0,1501,Constante
+Heartbeat,DInt,4,contador,Incremento OB1
+RPM_SP,Real,8,rpm,Consigna efectiva post selector
+RPM_PV,Real,12,rpm,Magnitud RPM_Real
+Encoder_Hz,Real,16,Hz,Frecuencia medida
+AO_Raw,Int,20,0..27648,Orden analógica QW112 si corresponde
+Flags,Word,22,bits,bit0 marcha orden; bit1 listo; bit2 auto; bit3 reversa

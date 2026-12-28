@@ -1,0 +1,198 @@
+[
+  {
+    "id": "edge25lab",
+    "type": "tab",
+    "label": "PLCpedia Edge v2.5 · local",
+    "disabled": false,
+    "info": "Solo lectura. No hay suscripciones de mando ni escrituras PLC. Broker local opcional. Use gateway.py --mqtt."
+  },
+  {
+    "id": "e25comment",
+    "type": "comment",
+    "z": "edge25lab",
+    "name": "Telemetría MQTT local · DEMO o REAL según payload",
+    "info": "Configure broker local autorizado. No exponer a Internet.",
+    "x": 340,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "e25mqtt",
+    "type": "mqtt in",
+    "z": "edge25lab",
+    "name": "Telemetría Edge",
+    "topic": "plcpedia/edge/+/+/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "e25broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "e25validate"
+      ]
+    ]
+  },
+  {
+    "id": "e25validate",
+    "type": "function",
+    "z": "edge25lab",
+    "name": "Calidad GOOD / no GOOD",
+    "func": "const r = msg.payload;\nif (!r || !['real','demo'].includes(r.source) || typeof r.quality !== 'string') { return [null,{payload:'Mensaje no válido',topic:msg.topic}]; }\nif (r.quality !== 'GOOD' || !Number.isFinite(r.rpm_real)) return [null,msg];\nmsg.payload = {source:r.source, asset_id:r.asset_id, timestamp:r.timestamp, rpm_set:r.rpm_set, rpm_real:r.rpm_real, encoder_hz:r.encoder_hz, score:r.score, anomaly:r.anomaly};\nreturn [msg,null];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "e25good"
+      ],
+      [
+        "e25bad"
+      ]
+    ]
+  },
+  {
+    "id": "e25good",
+    "type": "debug",
+    "z": "edge25lab",
+    "name": "Telemetría GOOD",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "e25bad",
+    "type": "debug",
+    "z": "edge25lab",
+    "name": "No válida / desconexión",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 660,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "e25comment2",
+    "type": "comment",
+    "z": "edge25lab",
+    "name": "Alternativa sin MQTT: consulta manual HTTP GET (localhost)",
+    "info": "Pulse el inyector solo cuando el gateway local esté ejecutándose en 8765.",
+    "x": 360,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "e25inject",
+    "type": "inject",
+    "z": "edge25lab",
+    "name": "Consultar gateway",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 280,
+    "wires": [
+      [
+        "e25http"
+      ]
+    ]
+  },
+  {
+    "id": "e25http",
+    "type": "http request",
+    "z": "edge25lab",
+    "name": "GET estado local",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8765/api/latest",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 390,
+    "y": 280,
+    "wires": [
+      [
+        "e25debughttp"
+      ]
+    ]
+  },
+  {
+    "id": "e25debughttp",
+    "type": "debug",
+    "z": "edge25lab",
+    "name": "Estado local",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 630,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "e25broker",
+    "type": "mqtt-broker",
+    "name": "Broker local autorizado",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {}
+  }
+]

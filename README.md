@@ -81,3 +81,12 @@ Importa proyectos JSON v21/v22/v23 o usa la última fábrica, HMI o red guardada
 **Modelo de anomalías:** aprendizaje estadístico univariante Z-score absoluto (media, desviación muestral con mínimo positivo de dispersión, umbral 3), exige al menos 20 muestras consecutivas numéricas GOOD y confirmación manual de régimen normal. Predicción didáctica de cruce del umbral por regresión lineal de Z en últimas 10 muestras (mínimo 5 válidas); no RUL ni diagnóstico certificado. El modelo se aplica a la fuente y etiqueta seleccionadas hasta borrarlo/entrenar nuevamente; datos sintéticos. No confundir con un sistema de mantenimiento predictivo validado en campo.
 
 Referencias: [OEE calculation](https://www.oee.com/calculating-oee/), [OASIS MQTT 3.1.1](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html), [Node-RED messages](https://nodered.org/docs/user-guide/messages.html), [MQTT subscribe](https://cookbook.nodered.org/mqtt/subscribe-to-topic).
+
+## PLCpedia v2.5 — Industrial Edge Gateway
+
+- Demo web: `edge25/index.html`. QR: `qr-edge.svg`. Paquete portátil: `PLCpedia_Edge_Gateway_v2_5.zip`.
+- Banco físico S7-1214C + MICROMASTER 440 + encoder: Python gateway local, conserva formato DB150 (schema 1501, 24 bytes) de v1.5, únicamente `db_read`. Real requiere IP privada explícita, autorización del banco aislado y offsets verificados; no reducir protecciones CPU. No IP real, datos reales ni modelo real publicados.
+- Demo Python sin dependencias, scripts Windows, adquisición opcional python-snap7 3.9.1 y Paho MQTT 2.1.0 (broker local, publicación únicamente). Flujo Node-RED JSON de ejemplo: MQTT in y consulta HTTP GET local, sin comandos.
+- Calidad por heartbeat, firma, tipo/rango y frescura; datos inválidos quedan sin valor. Captura CSV local, histórico 1,800 muestras, JSON para SCADA v2.4, regresión lineal offline por activo y fuente, evaluación de residuo en régimen estable. Demo sintética no usada para entrenar el activo físico.
+- `historian.html` permite Importar JSON v2.5 (solo lectura; fuente declarada DEMO/REAL; 12 variables, calidad y bitácora; no OEE ficticio ni conexión a localhost desde GitHub Pages). Para datos privados use copia local de PLCpedia. No hay sincronización a Internet ni servidor industrial.
+- Consulte `edge25/README.md`: puestas en servicio, alcance y requisitos. Probado localmente con datos sintéticos, cliente S7 falso, HTTP, interfaz y exportaciones; no probado con CPU real, variador, broker MQTT ni Node-RED instalados. Las analíticas no son protecciones ni diagnóstico físico validado.

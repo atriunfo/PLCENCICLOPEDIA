@@ -91,3 +91,26 @@ function dArchiveValidate(a){
  else{let o=a.oee;if(!obj(o)||!obj(o.downtime)||!["planned","run","stop","total","good","reject","ideal"].every(k=>nonneg(o[k]))||o.good+o.reject!==o.total||o.ideal!==D_IDEAL||o.run>o.planned+.01||!nonneg(o.downtime.operator)||!nonneg(o.downtime.jam))fail();oee=dOee({kind:"line",planned:o.planned,runTime:o.run,total:o.total,good:o.good,reject:o.reject,downtime:{operator:o.downtime.operator,jam:o.downtime.jam}})}
  return {...a,meta:m,source:p,records,rules,latest:image(a.latest),oee,networkTotals,netLabels:p?.nodes.map(n=>({id:n.id,name:n.name,type:n.type,online:n.online,x:n.x,y:n.y}))||[],netLinks:p?.links||[]}
 }
+// v2.5 portable telemetry archive. No request to gateway, no executable fields.
+// Source label is file metadata, not proof of measurement provenance.
+function dEdgeArchive(raw){
+ const fail=()=>{throw Error("Histórico Edge v2.5 inválido / Invalid Edge v2.5 history")};
+ if(!raw||raw.version!==25||raw.format!=="plcpedia-edge-history"||!["demo","real"].includes(raw.source)||typeof raw.asset_id!=="string"||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$/.test(raw.asset_id)||typeof raw.session_id!=="string"||raw.session_id.length>100||!Array.isArray(raw.samples)||raw.samples.length>1800||!Array.isArray(raw.events)||raw.events.length>250||!Number.isFinite(raw.interval_s)||raw.interval_s<.5||raw.interval_s>5)fail();
+ const fields=[
+ ["RPM_PV","rpm_real","RPM medidas","Measured RPM","RPM"],["RPM_SP","rpm_set","Referencia RPM","RPM setpoint","RPM"],
+ ["ENC_HZ","encoder_hz","Frecuencia encoder","Encoder frequency","Hz"],["AO_RAW","ao_raw","Copia orden analógica","Analog command copy",""],["HEARTBEAT","heartbeat","Heartbeat","Heartbeat",""],["Z_SCORE","score","Z-score","Z-score",""],
+ ["ERROR_RPM","tracking_error_rpm","Error de seguimiento","Tracking error","RPM"],["PRED_RPM","prediction_rpm","Velocidad predicha","Predicted speed","RPM"],
+ ["RUN_CMD","run_cmd","Orden marcha","Run command","BOOL"],["READY","ready","Variador listo","Drive ready","BOOL"],["STABLE","stable","Régimen estable","Stable operation","BOOL"],["ANOMALY","anomaly","Alarma modelo","Model alarm","BOOL"]
+ ];
+ const meta=Object.fromEntries(fields.map(([k,_,es,en,u])=>[k,{label:bi(es,en),unit:u==="BOOL"?"":u,type:u==="BOOL"?"BOOL":"REAL",write:false}]));
+ let last=-1,lastSeq=-1;const cleanRows=raw.samples.map(r=>{
+ if(!r||r.source!==raw.source||r.asset_id!==raw.asset_id||r.session_id!==raw.session_id||!Number.isFinite(r.elapsed_s)||r.elapsed_s<0||r.elapsed_s<last||!Number.isSafeInteger(r.sequence)||r.sequence<=lastSeq||typeof r.quality!=="string"||!/^[A-Z_]{1,40}$/.test(r.quality))fail();last=r.elapsed_s;lastSeq=r.sequence;
+ const out={source:raw.source,asset_id:raw.asset_id,session_id:raw.session_id,sequence:r.sequence,elapsed_s:r.elapsed_s,quality:r.quality,timestamp:typeof r.timestamp==="string"?r.timestamp.slice(0,50):""};
+ for(const [k,src,es,en,u] of fields){let v=r[src]??null;if(v!==null&&(u==="BOOL"?typeof v!=="boolean":!Number.isFinite(v)))fail();out[src]=r.quality==="GOOD"?v:null}
+ return out;});
+ let records=cleanRows.map(r=>{let values={},quality={};for(const [k,src] of fields){values[k]=r[src];quality[k]=r.quality!=="GOOD"?r.quality:r[src]===null?"NOT_AVAILABLE":"GOOD"}return {t:r.elapsed_s,values,quality}});
+ let ids=["DATA_QUALITY","TRACKING","ANOMALY"],rules=ids.map((id,i)=>({id,label:bi("Calidad de datos / Data quality","Data quality").es,tag:"RPM_PV",op:"bad",limit:0}));rules[1].label="Seguimiento / Tracking";rules[2].label="Anomalía / Anomaly";
+ const alarms=dAlarmState(),ev=[];for(let e of raw.events){if(!e||!ids.includes(e.code)||!["ACTIVE","CLEAR"].includes(e.state)||!Number.isFinite(e.elapsed_s)||e.elapsed_s<0||typeof e.quality!=="string"||!/^[A-Z_]{1,40}$/.test(e.quality))fail();ev.push({code:e.code,state:e.state,elapsed_s:e.elapsed_s,quality:e.quality});let r=rules.find(x=>x.id===e.code);dEvent(alarms,e.elapsed_s,r,e.state,null,e.quality);if(e.state==="ACTIVE")alarms.active[e.code]={since:e.elapsed_s,ack:false,value:null,quality:e.quality};else delete alarms.active[e.code]}
+ let tags=Object.keys(meta),latest=records.at(-1)||{t:0,values:Object.fromEntries(tags.map(k=>[k,null])),quality:Object.fromEntries(tags.map(k=>[k,"MISSING"]))};
+ return {version:25,kind:"edge",name:"EDGE "+raw.source.toUpperCase()+" · "+raw.asset_id,edgeSource:raw.source,edgeAsset:raw.asset_id,t:latest.t,meta,tags,records,latest,rules,alarms,flow:dFlowDefault("RPM_PV"),flowState:dFlowState(),model:null,scores:[],oee:null,period:raw.interval_s,raw:{version:25,format:"plcpedia-edge-history",source:raw.source,asset_id:raw.asset_id,session_id:raw.session_id,interval_s:raw.interval_s,samples:cleanRows,events:ev}};
+}

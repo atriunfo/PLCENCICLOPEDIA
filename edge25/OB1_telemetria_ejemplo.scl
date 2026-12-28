@@ -1,0 +1,28 @@
+// Fragmento de referencia. NO IMPORTAR COMO BLOQUE COMPLETO.
+// Crear DB global DB150_Telemetria, número 150, acceso estándar no optimizado.
+// Declarar variables en orden según DB150_layout.csv. Confirmar offsets compilados.
+// Crear/adaptar alias de ejemplo, nunca forzar salidas. Ejecutar AL FINAL de OB1.
+"DB150_Telemetria".Schema := 1501;
+IF "DB150_Telemetria".Heartbeat >= 1000000000 OR "DB150_Telemetria".Heartbeat < 0 THEN
+    "DB150_Telemetria".Heartbeat := 0;
+ELSE
+    "DB150_Telemetria".Heartbeat := "DB150_Telemetria".Heartbeat + 1;
+END_IF;
+"DB150_Telemetria".RPM_SP := "RPM_Consigna_Efectiva"; // REAL: después de elegir manual/auto
+"DB150_Telemetria".RPM_PV := ABS("RPM_Real"); // REAL: magnitud
+"DB150_Telemetria".Encoder_Hz := ABS("Encoder_Hz"); // REAL
+"DB150_Telemetria".AO_Raw := "AO_MM440_Raw"; // INT: copia de orden AO, NO escribir QW112 aquí
+"DB150_Telemetria".Flags := W#16#0000;
+IF "DO_Marcha" THEN
+    "DB150_Telemetria".Flags := "DB150_Telemetria".Flags OR W#16#0001;
+END_IF;
+IF "Variador_Listo" THEN
+    "DB150_Telemetria".Flags := "DB150_Telemetria".Flags OR W#16#0002;
+END_IF;
+IF "Modo_Automatico" THEN
+    "DB150_Telemetria".Flags := "DB150_Telemetria".Flags OR W#16#0004;
+END_IF;
+IF "DO_GIRO" THEN
+    "DB150_Telemetria".Flags := "DB150_Telemetria".Flags OR W#16#0008;
+END_IF;
+// Los alias deben corresponder con tu programa real. Verificar semántica y polaridad.

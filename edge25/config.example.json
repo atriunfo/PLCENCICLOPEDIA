@@ -1,0 +1,13 @@
+{
+  "plc_ip": "",
+  "rack": 0,
+  "slot": 1,
+  "db_number": 150,
+  "asset_id": "MM440-LAB",
+  "interval_s": 1.0,
+  "settling_s": 5.0,
+  "max_rpm": 1800,
+  "encoder_ppr": null,
+  "tracking_limit_rpm": 120,
+  "max_samples": 86400
+}

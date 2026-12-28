@@ -1,0 +1,21 @@
+{
+  "schema": 25,
+  "algorithm": "linear_residual_z",
+  "source": "demo",
+  "asset_id": "DEMO-MM440",
+  "created": "2026-12-28T00:16:43.889+00:00",
+  "slope": 0.9838467424613113,
+  "intercept": 1.6231926664280536,
+  "sigma": 10.0,
+  "threshold": 3.5,
+  "min_rpm": 600.0,
+  "max_rpm": 1500.0,
+  "n_train": 256,
+  "n_validation": 64,
+  "validation_covered": 64,
+  "validation_mae_rpm": 2.561168798007394,
+  "validation_above_threshold_rate": 0.0,
+  "sessions": 1,
+  "limitation": "Statistical prototype; no safety function or RUL.",
+  "dataset_note": "Fully synthetic fixture, repeated 600/900/1200/1500 rpm; not physical measurements."
+}
