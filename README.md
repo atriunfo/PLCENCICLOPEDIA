@@ -90,3 +90,7 @@ Referencias: [OEE calculation](https://www.oee.com/calculating-oee/), [OASIS MQT
 - Calidad por heartbeat, firma, tipo/rango y frescura; datos inválidos quedan sin valor. Captura CSV local, histórico 1,800 muestras, JSON para SCADA v2.4, regresión lineal offline por activo y fuente, evaluación de residuo en régimen estable. Demo sintética no usada para entrenar el activo físico.
 - `historian.html` permite Importar JSON v2.5 (solo lectura; fuente declarada DEMO/REAL; 12 variables, calidad y bitácora; no OEE ficticio ni conexión a localhost desde GitHub Pages). Para datos privados use copia local de PLCpedia. No hay sincronización a Internet ni servidor industrial.
 - Consulte `edge25/README.md`: puestas en servicio, alcance y requisitos. Probado localmente con datos sintéticos, cliente S7 falso, HTTP, interfaz y exportaciones; no probado con CPU real, variador, broker MQTT ni Node-RED instalados. Las analíticas no son protecciones ni diagnóstico físico validado.
+
+## Uso y separación de materiales
+El portal presente conserva acceso público para enseñanza. Vea [Aviso de uso](uso.html).
+La publicación pública de código, PDFs y paquetes no es un mecanismo de control de acceso. La vista [PLCpedia Free](demo-free.html) es una demostración independiente preparada para un futuro despliegue público reducido. El material comercial nuevo debe mantenerse fuera de este repositorio público, en almacenamiento privado con autenticación de servidor. No se han cambiado la visibilidad ni el historial de este repositorio.
